@@ -39,6 +39,11 @@ export class Gameboard {
     )
       throw RangeError("The coordinates must be in range between 0 and 9!");
 
+    if (Math.abs(dx) + Math.abs(dy) !== 1)
+      throw RangeError(
+        "The step of the dir vector must 1 in one of four directions!",
+      );
+
     for (let i = 0; i < shipLength; i += 1) {
       if (this.map.has(JSON.stringify([x + dx * i, y + dy * i])))
         throw Error("The cell has already been visited!");
@@ -53,10 +58,7 @@ export class Gameboard {
     const [dx, dy] = dir;
 
     for (let i = 0; i < shipLength; i += 1) {
-      const currentPointSerialized = JSON.stringify([
-        x + dx * i,
-        y + dy * i,
-      ]);
+      const currentPointSerialized = JSON.stringify([x + dx * i, y + dy * i]);
 
       this.map.set(currentPointSerialized, ship);
     }

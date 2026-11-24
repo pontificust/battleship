@@ -146,5 +146,22 @@ describe("Gameboard", () => {
         );
       });
     });
+
+    test("throws RangeError if dir vector is invalid (diagonal, zero, or jump)", () => {
+      const invalidDirs = [
+        [0, 0],
+        [1, 1],
+        [-1, -1],
+        [1, -1],
+        [-1, 1],
+        [2, 0],
+        [0, -2],
+        [2, -1]
+      ];
+
+      invalidDirs.forEach((dir) => {
+        expect(() => board.placeShip(2, [4, 4], dir)).toThrow(RangeError);
+      });
+    });
   });
 });
