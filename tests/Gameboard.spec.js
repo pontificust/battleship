@@ -13,7 +13,7 @@ describe("Gameboard", () => {
       const lengths = [2, 3, 3, 4, 5];
 
       lengths.forEach((length, idx) => {
-        board.placeShip(length, [1 + idx, 1], [0, 1]);
+        board.placeShip(length, [0 + idx, 0], [0, 1]);
       });
     });
 
@@ -69,9 +69,23 @@ describe("Gameboard", () => {
 
     test("if the cell is occupied by a ship, adds the cell to attackedCells", () => {
       board.receiveAttack([3, 1]);
-      expect(board.attacked.hitCells.has(JSON.stringify([3, 1]))).toEqual(
-        true,
-      );
+      expect(board.attacked.hitCells.has(JSON.stringify([3, 1]))).toEqual(true);
+    });
+
+    test("if the cell is occupied by a ship, removes the cell from the map and adds hit to the ship", () => {
+      board.receiveAttack([3, 1]);
+      expect(board.map.has(JSON.stringify([3, 1]))).toEqual(false);
+      expect(board.map.get(JSON.stringify([3, 2])).hits).toEqual(1);
+      expect(board.map.get(JSON.stringify([3, 0])).hits).toEqual(1);
+    });
+
+    test("if the cell has been attacked twice the size of the map and the number of hits remain", () => {
+      board.receiveAttack([3, 1]);
+      const initialMapSize = board.map.size;
+      board.receiveAttack([3, 1]);
+      expect(board.map.size).toEqual(initialMapSize);
+      expect(board.map.get(JSON.stringify([3, 2])).hits).toEqual(1);
+      expect(board.attacked.missedCells.has(JSON.stringify([3, 1]))).toEqual(false);
     });
   });
 
