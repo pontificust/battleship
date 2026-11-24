@@ -9,17 +9,21 @@ describe("Gameboard", () => {
   });
 
   describe("receiveAttack(attackPoint)", () => {
+    beforeEach(() => {
+      const lengths = [2, 3, 3, 4, 5];
+
+      lengths.forEach((length, idx) => {
+        board.placeShip(length, [1 + idx, 1], [0, 1]);
+      });
+    });
+
     test("wrong type of attackPoint leads to TypeError", () => {
       const wrongInputs = [
         [null, null],
         [null, undefined],
         [NaN, null],
-        [
-          [undefined, 1],
-        ],
-        [
-          [NaN, Infinity],
-        ],
+        [[undefined, 1]],
+        [[NaN, Infinity]],
         [[], []],
         [
           [1, 1],
@@ -54,6 +58,11 @@ describe("Gameboard", () => {
           RangeError("The coordinates must be in range between 0 and 9!"),
         );
       });
+    });
+
+    test("if the cell is not occupied by a ship, adds the cell to missedCells", () => {
+      board.receiveAttack([6,6]);
+      expect(board.attacked.missedCells.has(JSON.stringify([6,6]))).toEqual(true);
     });
   });
 
