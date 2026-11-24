@@ -7,11 +7,34 @@ export class Gameboard {
     this.visited = new Set();
   }
 
-  #checkInputCoords(shipLength, firstPoint, dir) {
+  #checkCoords(coords) {
     if (
-      !Array.isArray(firstPoint) ||
+      !Array.isArray(coords) ||
+      coords.length !== 2
+    )
+      throw TypeError("Wrong type! Please correct pair of integers!");
+
+    const [x, y] = coords;
+
+    if (
+      !Number.isInteger(x) ||
+      !Number.isInteger(y)
+    )
+      throw TypeError("Wrong type! Please correct pair of integers!");
+
+    if (
+      x < 0 ||
+      y < 0 ||
+      x > this.size ||
+      y > this.size
+    )
+      throw RangeError("The coordinates must be in range between 0 and 9!");
+  }
+
+  #checkInputCoords(shipLength, firstPoint, dir) {
+    this.#checkCoords(firstPoint);
+    if (
       !Array.isArray(dir) ||
-      firstPoint.length !== 2 ||
       dir.length !== 2
     )
       throw TypeError("Wrong type! Please correct pair of integers!");
@@ -20,18 +43,12 @@ export class Gameboard {
     const [dx, dy] = dir;
 
     if (
-      !Number.isInteger(x) ||
-      !Number.isInteger(y) ||
       !Number.isInteger(dx) ||
       !Number.isInteger(dy)
     )
       throw TypeError("Wrong type! Please correct pair of integers!");
 
     if (
-      x < 0 ||
-      y < 0 ||
-      x > this.size ||
-      y > this.size ||
       x + dx * (shipLength - 1) < 0 ||
       x + dx * (shipLength - 1) > this.size ||
       y + dy * (shipLength - 1) < 0 ||
@@ -62,5 +79,8 @@ export class Gameboard {
 
       this.map.set(currentPointSerialized, ship);
     }
+  }
+
+  receiveAttack(attackPoint) {
   }
 }
