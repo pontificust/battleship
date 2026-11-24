@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from "@jest/globals";
+import { beforeEach, describe, expect, test, jest } from "@jest/globals";
 import { Gameboard } from "../src/modules/Gameboard.js";
 
 describe("Gameboard", () => {
@@ -26,7 +26,7 @@ describe("Gameboard", () => {
 
     test("returns false if the board is not as well as hitCells is not empty", () => {
       board.placeShip(3, [0, 0], [0, 1]);
-      board.receiveAttack([0,1]);
+      board.receiveAttack([0, 1]);
       expect(board.isAllSunk()).toEqual(false);
     });
   });
@@ -38,6 +38,34 @@ describe("Gameboard", () => {
       lengths.forEach((length, idx) => {
         board.placeShip(length, [0 + idx, 0], [0, 1]);
       });
+    });
+
+    test("fires a 'miss' event with coordinates when an attack misses", () => {
+      const missSpy = jest.fn();
+
+      board.addEventListener("miss", missSpy);
+
+      board.receiveAttack([6, 6]);
+
+      expect(missSpy).toHaveBeenCalledTimes(1);
+
+      expect(
+        JSON.stringify(missSpy.mock.calls[0][0].detail.attackPoint),
+      ).toEqual("[6,6]");
+    });
+
+    test("fires a 'hit' event with coordinates when an attack misses", () => {
+      const hitSpy = jest.fn();
+
+      board.addEventListener("hit", hitSpy);
+
+      board.receiveAttack([3, 1]);
+
+      expect(hitSpy).toHaveBeenCalledTimes(1);
+
+      expect(
+        JSON.stringify(hitSpy.mock.calls[0][0].detail.attackPoint),
+      ).toEqual("[3,1]");
     });
 
     test("wrong type of attackPoint leads to TypeError", () => {

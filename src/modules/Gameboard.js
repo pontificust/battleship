@@ -1,10 +1,17 @@
 import { Ship } from "./Ship.js";
 
-export class Gameboard {
+export class Gameboard extends EventTarget {
   constructor() {
+    super();
     this.size = 9;
     this.map = new Map();
     this.attacked = { hitCells: new Set(), missedCells: new Set() };
+  }
+
+  #createEvent(name, details) {
+    return new CustomEvent(name, {
+      detail: details,
+    });
   }
 
   #checkCoords(coords) {
@@ -73,23 +80,23 @@ export class Gameboard {
       hitCells.has(attackPointSerialized) ||
       missedCells.has(attackPointSerialized)
     )
-      return;
+      return false;
 
     if (!this.map.has(attackPointSerialized)) {
+      this.dispatchEvent(this.#createEvent("miss", { attackPoint }));
       missedCells.add(attackPointSerialized);
-      return;
+      return true;
     }
 
+    this.dispatchEvent(this.#createEvent("hit", { attackPoint }));
     hitCells.add(attackPointSerialized);
     this.map.get(attackPointSerialized).hit();
     this.map.delete(attackPointSerialized);
+
+    return true;
   }
 
   isAllSunk() {
-    return (
-      this.map.size === 0 &&
-      (this.attacked.hitCells.size !== 0 ||
-        this.attacked.missedCells.size !== 0)
-    );
+    return this.map.size === 0 && this.attacked.hitCells.size !== 0;
   }
 }
