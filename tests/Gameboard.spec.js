@@ -7,7 +7,57 @@ describe("Gameboard", () => {
   beforeEach(() => {
     board = new Gameboard();
   });
-  describe("placeShip(length)", () => {
+
+  describe("receiveAttack(attackPoint)", () => {
+    test("wrong type of attackPoint leads to TypeError", () => {
+      const wrongInputs = [
+        [null, null],
+        [null, undefined],
+        [NaN, null],
+        [
+          [undefined, 1],
+        ],
+        [
+          [NaN, Infinity],
+        ],
+        [[], []],
+        [
+          [1, 1],
+          [1.5, 0.1],
+        ],
+        [
+          [1, 2, 3],
+          [2, 3, 1, 4, 5],
+        ],
+      ];
+
+      wrongInputs.forEach((wrongInput) => {
+        expect(() => board.receiveAttack(wrongInput)).toThrow(
+          TypeError("Wrong type! Please correct pair of integers!"),
+        );
+      });
+    });
+
+    test("if attackPoint's coords are out of the board throw a RangeError", () => {
+      const wrongInputs = [
+        [10, 10],
+        [100, 100],
+        [-3, 0],
+        [0, 15],
+        [1, 130],
+        [-1, 0],
+        [-1000, -4432],
+      ];
+
+      wrongInputs.forEach((wrongInput) => {
+        expect(() => board.receiveAttack(wrongInput)).toThrow(
+          RangeError("The coordinates must be in range between 0 and 9!"),
+        );
+      });
+    });
+  });
+
+  describe("placeShip(length, firstPoint, dir)", () => {
     test("adds the fleet to the map", () => {
       const lengths = [2, 3, 3, 4, 5];
 
@@ -156,7 +206,7 @@ describe("Gameboard", () => {
         [-1, 1],
         [2, 0],
         [0, -2],
-        [2, -1]
+        [2, -1],
       ];
 
       invalidDirs.forEach((dir) => {

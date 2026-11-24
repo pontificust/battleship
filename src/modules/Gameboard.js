@@ -31,7 +31,7 @@ export class Gameboard {
       throw RangeError("The coordinates must be in range between 0 and 9!");
   }
 
-  #checkInputCoords(shipLength, firstPoint, dir) {
+  #checkInput(shipLength, firstPoint, dir) {
     this.#checkCoords(firstPoint);
     if (
       !Array.isArray(dir) ||
@@ -69,7 +69,7 @@ export class Gameboard {
 
   placeShip(shipLength, firstPoint, dir) {
     const ship = new Ship(shipLength);
-    this.#checkInputCoords(shipLength, firstPoint, dir);
+    this.#checkInput(shipLength, firstPoint, dir);
 
     const [x, y] = firstPoint;
     const [dx, dy] = dir;
@@ -82,5 +82,7 @@ export class Gameboard {
   }
 
   receiveAttack(attackPoint) {
+    this.#checkCoords(attackPoint);
+
   }
 }
