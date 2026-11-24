@@ -8,7 +8,7 @@ describe("Gameboard", () => {
     board = new Gameboard();
   });
   describe("placeShip(length)", () => {
-    test("adds the input ship to the map", () => {
+    test("adds the fleet to the map", () => {
       const lengths = [2, 3, 3, 4, 5];
 
       lengths.forEach((length, idx) => {
@@ -28,6 +28,57 @@ describe("Gameboard", () => {
       }
     });
 
+    test.each([
+      {
+        dir: [0, 1],
+        expectedCoords: [
+          [4, 4],
+          [4, 5],
+          [4, 6],
+        ],
+      },
+      {
+        dir: [0, -1],
+        expectedCoords: [
+          [4, 4],
+          [4, 3],
+          [4, 2],
+        ],
+      },
+      {
+        dir: [1, 0],
+        expectedCoords: [
+          [4, 4],
+          [5, 4],
+          [6, 4],
+        ],
+      },
+      {
+        dir: [-1, 0],
+        expectedCoords: [
+          [4, 4],
+          [3, 4],
+          [2, 4],
+        ],
+      },
+    ])(
+      "adds a ship to the map according to the dir",
+      ({ dir, expectedCoords }) => {
+        board.placeShip(3, [4, 4], dir);
+        expectedCoords.forEach((coord) =>
+          expect(board.map.has(JSON.stringify(coord))).toEqual(true),
+        );
+      },
+    );
+
+    test("ships crossing leads to Error", () => {
+      board.placeShip(4, [5, 5], [0, 1]);
+      expect(() => board.placeShip(4, [4, 7], [1, 0])).toThrow(
+        "The cell has already been visited!",
+      );
+      expect(board.map.has(JSON.stringify([4, 7]))).toEqual(false);
+    });
+
     test("wrong type of firstPoint and dir leads to TypeError", () => {
       const wrongInputs = [
         [null, null],
@@ -42,13 +93,19 @@ describe("Gameboard", () => {
           [-Infinity, NaN],
         ],
         [[], []],
-        [[1, 1], [1.5, 0.1]],
-        [[1,2,3], [2,3,1,4,5,]]
+        [
+          [1, 1],
+          [1.5, 0.1],
+        ],
+        [
+          [1, 2, 3],
+          [2, 3, 1, 4, 5],
+        ],
       ];
 
       wrongInputs.forEach((wrongInput) => {
         expect(() => board.placeShip(5, wrongInput[0], wrongInput[1])).toThrow(
-          TypeError,
+          TypeError("Wrong type! Please correct pair of integers!"),
         );
       });
     });
@@ -57,16 +114,16 @@ describe("Gameboard", () => {
       const wrongInputs = [
         [10, 10],
         [100, 100],
-        [0, 0],
-        [0, 1],
-        [1, 0],
+        [-3, 0],
+        [0, 15],
+        [1, 130],
         [-1, 0],
         [-1000, -4432],
       ];
 
       wrongInputs.forEach((wrongInput) => {
         expect(() => board.placeShip(5, wrongInput, [0, 1])).toThrow(
-          RangeError,
+          RangeError("The coordinates must be in range between 0 and 9!"),
         );
       });
     });
@@ -80,12 +137,12 @@ describe("Gameboard", () => {
         [15, 1],
         [-10, 20],
         [-1000, -4432],
-        [1, 0]
+        [1, 0],
       ];
 
       wrongInputs.forEach((wrongInput) => {
         expect(() => board.placeShip(5, [8, 2], wrongInput)).toThrow(
-          RangeError,
+          RangeError("The coordinates must be in range between 0 and 9!"),
         );
       });
     });

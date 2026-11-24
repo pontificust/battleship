@@ -7,41 +7,58 @@ export class Gameboard {
     this.visited = new Set();
   }
 
-  #checkInputCoords(shipLength, coords, dir) {
+  #checkInputCoords(shipLength, firstPoint, dir) {
     if (
-      !Array.isArray(coords) ||
+      !Array.isArray(firstPoint) ||
       !Array.isArray(dir) ||
-      coords.length !== 2 ||
+      firstPoint.length !== 2 ||
       dir.length !== 2
     )
-      throw TypeError();
+      throw TypeError("Wrong type! Please correct pair of integers!");
 
-    coords.forEach((coord, idx) => {
-      if (!Number.isInteger(coord) || !Number.isInteger(dir[idx]))
-        throw TypeError();
+    const [x, y] = firstPoint;
+    const [dx, dy] = dir;
 
-      if (
-        coord <= 0 ||
-        coord > this.size ||
-        coord + dir[idx] * (shipLength - 1) <= 0 ||
-        coord + dir[idx] * (shipLength - 1) > this.size
-      )
-        throw RangeError();
-    });
+    if (
+      !Number.isInteger(x) ||
+      !Number.isInteger(y) ||
+      !Number.isInteger(dx) ||
+      !Number.isInteger(dy)
+    )
+      throw TypeError("Wrong type! Please correct pair of integers!");
+
+    if (
+      x < 0 ||
+      y < 0 ||
+      x > this.size ||
+      y > this.size ||
+      x + dx * (shipLength - 1) < 0 ||
+      x + dx * (shipLength - 1) > this.size ||
+      y + dy * (shipLength - 1) < 0 ||
+      y + dy * (shipLength - 1) > this.size
+    )
+      throw RangeError("The coordinates must be in range between 0 and 9!");
+
+    for (let i = 0; i < shipLength; i += 1) {
+      if (this.map.has(JSON.stringify([x + dx * i, y + dy * i])))
+        throw Error("The cell has already been visited!");
+    }
   }
 
   placeShip(shipLength, firstPoint, dir) {
+    const ship = new Ship(shipLength);
     this.#checkInputCoords(shipLength, firstPoint, dir);
 
+    const [x, y] = firstPoint;
     const [dx, dy] = dir;
-    const ship = new Ship(shipLength);
 
-    let [x, y] = firstPoint;
-    let currentPoint = firstPoint;
+    for (let i = 0; i < shipLength; i += 1) {
+      const currentPointSerialized = JSON.stringify([
+        x + dx * i,
+        y + dy * i,
+      ]);
 
-    while (shipLength--) {
-      this.map.set(JSON.stringify(currentPoint), ship);
-      currentPoint = [x + dx * shipLength, y + dy * shipLength];
+      this.map.set(currentPointSerialized, ship);
     }
   }
 }
