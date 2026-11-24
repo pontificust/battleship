@@ -8,6 +8,29 @@ describe("Gameboard", () => {
     board = new Gameboard();
   });
 
+  describe("isAllSunk()", () => {
+    test("if the board has not been populated yet returns false", () => {
+      expect(board.isAllSunk()).toEqual(false);
+    });
+
+    test("returns true if the board is empty but hitCells is not empty", () => {
+      board.placeShip(3, [0, 0], [0, 1]);
+      const coordsToAttack = [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+      ];
+      coordsToAttack.forEach((coord) => board.receiveAttack(coord));
+      expect(board.isAllSunk()).toEqual(true);
+    });
+
+    test("returns false if the board is not as well as hitCells is not empty", () => {
+      board.placeShip(3, [0, 0], [0, 1]);
+      board.receiveAttack([0,1]);
+      expect(board.isAllSunk()).toEqual(false);
+    });
+  });
+
   describe("receiveAttack(attackPoint)", () => {
     beforeEach(() => {
       const lengths = [2, 3, 3, 4, 5];
@@ -85,7 +108,9 @@ describe("Gameboard", () => {
       board.receiveAttack([3, 1]);
       expect(board.map.size).toEqual(initialMapSize);
       expect(board.map.get(JSON.stringify([3, 2])).hits).toEqual(1);
-      expect(board.attacked.missedCells.has(JSON.stringify([3, 1]))).toEqual(false);
+      expect(board.attacked.missedCells.has(JSON.stringify([3, 1]))).toEqual(
+        false,
+      );
     });
   });
 

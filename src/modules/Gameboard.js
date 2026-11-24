@@ -84,4 +84,12 @@ export class Gameboard {
     this.map.get(attackPointSerialized).hit();
     this.map.delete(attackPointSerialized);
   }
+
+  isAllSunk() {
+    return (
+      this.map.size === 0 &&
+      (this.attacked.hitCells.size !== 0 ||
+        this.attacked.missedCells.size !== 0)
+    );
+  }
 }
