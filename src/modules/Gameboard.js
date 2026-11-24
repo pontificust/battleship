@@ -68,9 +68,11 @@ export class Gameboard {
     this.#checkCoords(attackPoint);
     const attackPointSerialized = JSON.stringify(attackPoint);
 
-    if (!this.map.has(attackPoint)) {
+    if (!this.map.has(attackPointSerialized)) {
       this.attacked.missedCells.add(attackPointSerialized);
       return;
     }
+
+    this.attacked.hitCells.add(attackPointSerialized);
   }
 }

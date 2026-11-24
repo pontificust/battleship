@@ -61,8 +61,17 @@ describe("Gameboard", () => {
     });
 
     test("if the cell is not occupied by a ship, adds the cell to missedCells", () => {
-      board.receiveAttack([6,6]);
-      expect(board.attacked.missedCells.has(JSON.stringify([6,6]))).toEqual(true);
+      board.receiveAttack([6, 6]);
+      expect(board.attacked.missedCells.has(JSON.stringify([6, 6]))).toEqual(
+        true,
+      );
+    });
+
+    test("if the cell is occupied by a ship, adds the cell to attackedCells", () => {
+      board.receiveAttack([3, 1]);
+      expect(board.attacked.hitCells.has(JSON.stringify([3, 1]))).toEqual(
+        true,
+      );
     });
   });
 
