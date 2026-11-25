@@ -68,6 +68,19 @@ describe("Gameboard", () => {
       ).toEqual("[3,1]");
     });
 
+        test("if hit leads to ship's sunk, board produces a sunk event", () => {
+      const shipCoords = [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+      ];
+      const sunkSpy = jest.fn();
+
+      board.addEventListener('sunk', sunkSpy);
+      shipCoords.forEach(coord => board.receiveAttack(coord));
+      expect(sunkSpy).toHaveBeenCalledTimes(1);
+    });
+
     test("wrong type of attackPoint leads to TypeError", () => {
       const wrongInputs = [
         [null, null],
