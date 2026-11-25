@@ -80,12 +80,12 @@ export class Gameboard extends EventTarget {
       hitCells.has(attackPointSerialized) ||
       missedCells.has(attackPointSerialized)
     )
-      return false;
+      return "miss";
 
     if (!this.map.has(attackPointSerialized)) {
       this.dispatchEvent(this.#createEvent("miss", { attackPoint }));
       missedCells.add(attackPointSerialized);
-      return true;
+      return "miss";
     }
 
     this.dispatchEvent(this.#createEvent("hit", { attackPoint }));
@@ -101,7 +101,7 @@ export class Gameboard extends EventTarget {
 
     this.map.delete(attackPointSerialized);
 
-    return true;
+    return "hit";
   }
 
   isAllSunk() {
