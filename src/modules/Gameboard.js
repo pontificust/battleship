@@ -88,11 +88,12 @@ export class Gameboard extends EventTarget {
       return "miss";
     }
 
-    this.dispatchEvent(this.#createEvent("hit", { attackPoint }));
-    hitCells.add(attackPointSerialized);
-
     const attackedShip = this.map.get(attackPointSerialized);
     attackedShip.hit();
+    
+    this.dispatchEvent(this.#createEvent("hit", { attackPoint, attackedShip }));
+    hitCells.add(attackPointSerialized);
+
 
     if(attackedShip.isSunk()) {
       const sunkEvent = new CustomEvent("sunk");
