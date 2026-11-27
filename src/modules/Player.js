@@ -59,6 +59,11 @@ export class Player {
   };
 
   attack(testCoord) {
+    if(this.isReal) {
+      this.enemyBoard.receiveAttack(testCoord);
+      return;
+    }
+
     const initialScore = this.score;
     if (!this.firstHit) {
       const dirs = [
@@ -134,23 +139,3 @@ export class Player {
     if (this.score < this.#maxScore) this.score += this.#oneHitCost;
   }
 }
-
-let player1, player2, board1, board2;
-
-const lengths = [2, 3, 3, 4, 5];
-board1 = new Gameboard();
-board2 = new Gameboard();
-player1 = new Player("player1", true, board1, board2);
-player2 = new Player("player2", true, board2, board1);
-player1.enemyBoard.placeShip(5, [3, 6], [1, 0]);
-
-lengths.forEach((length, idx) => {
-  board1.placeShip(length, [0 + idx, 0], [0, 1]);
-  board2.placeShip(length, [0 + idx, 0], [0, 1]);
-});
-
-player1.attack([6, 6]);
-player1.attack();
-player1.attack();
-player1.attack();
-player1.attack();
