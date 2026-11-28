@@ -6,41 +6,97 @@
     <title>Battleship</title>
   </head>
   <body>
-      <header class="header">
-        <section class="header__logo-wrapper">
-          <div class="header__logo-img__wrapper">
-            <img
-              src="./assets/img/Emblem_of_the_First_Galactic_Empire.svg"
-              alt="The imperial emblem"
-              width="60"
-              height="60"
-              class="header__logo-img"
-            />
-          </div>
-          <div class="header__logo-info">
-            <h1 class="header__logo-caption">star wars battleship</h1>
-            <p class="header__logo-desc">galactic naval command</p>
-          </div>
-        </section>
-        <section class="header__turn-wrapper">
-            <p class="header__turn-desc">your turn</p>
-          <p class="header__score">score: <span data-id="score">1452</span></p>
-        </section>
-        <section class="header__menu-wrapper">
-          <div class="header__menu-info">
-            <p class="header__menu-commander">
-              commander: <span data-id="commander">rex-77</span>
-            </p>
-            <p class="header__menu-fleet">fleet:<span data-id="fleet">coruscant defense group
-            </span></p>
-          </div>
-          <button class="header__menu-button">
-            <img src="./assets/img/menu.svg" alt="menu icon" width="40" height="40" \>
-          </button>
-        </section>
-      </header>
-      <main class="main"></main>
-      <aside class="aside"></aside>
-      <footer class="footer"></footer>
+    <header class="header">
+      <section class="header__logo-wrapper">
+        <div class="header__logo-img__wrapper">
+          <img
+            src="./assets/img/Emblem_of_the_First_Galactic_Empire.svg"
+            alt="The imperial emblem"
+            width="60"
+            height="60"
+            class="header__logo-img"
+          />
+        </div>
+        <div class="header__logo-info">
+          <h1 class="header__logo-caption">star wars battleship</h1>
+          <p class="header__logo-desc">galactic naval command</p>
+        </div>
+      </section>
+      <section class="header__turn-wrapper">
+        <p class="header__turn-desc">your turn</p>
+        <p class="header__score">score: <span data-id="score">1452</span></p>
+      </section>
+      <section class="header__menu-wrapper">
+        <div class="header__menu-info">
+          <p class="header__menu-commander">
+            commander: <span data-id="commander">rex-77</span>
+          </p>
+          <p class="header__menu-fleet">
+            fleet:<span data-id="fleet">coruscant defense group </span>
+          </p>
+        </div>
+        <button class="header__menu-button">
+          <img
+            src="./assets/img/menu.svg"
+            alt="menu icon"
+            width="40"
+            height="40"
+            \
+          />
+        </button>
+      </section>
+    </header>
+    <main class="main"></main>
+    <aside class="aside"></aside>
+    <footer class="footer">
+      <section class="footer__telemetry">
+        <p class="footer__telemetry-status">
+          <span class="footer__telemetry-status__desc">connection: secure</span>
+          <span class="dot green"></span>
+        </p>
+        <div class="footer__telemetry-ping__wrapper">
+          <img src="#" alt="" class="footer__telemetry-ping__icon">
+          <p class="footer__telemetry-ping">ping: 48ms</p>
+        </div>
+      </section>
+      <section class="footer__panel">
+        <ul class="footer__controls">
+          <li class="footer__control">
+            <button class="footer__control-btn">
+              <img src="#" alt="" class="footer__restart-icon">
+              <span>restart</span>
+            </button>
+          </li>
+          <li class="footer__control">
+            <button class="footer__control-btn">
+              <img src="#" alt="" class="footer__auto-icon">
+              <span>auto fire</span>
+            </button>
+          </li>
+          <li class="footer__control">
+            <button class="footer__control-btn">
+              <img src="#" alt="" class="footer__audio-icon">
+              <span>audio</span>
+            </button>
+          </li>
+        </ul>
+        <div class="footer__panel-target">
+          <img src="#" alt="" class="footer__panel-target__img">
+          <p class="footer__panel-target-desc">
+            flag: <span data-id="target">coruscant's will</span>
+          </p>
+        </div>
+      </section>
+      <section class="footer__fleet-status">
+        <div class="footer__fleet-status__caption">
+          <p class="footer__fleet-status__name">systems nominal</p>
+          <span class="dot green"></span>
+        </div>
+        <div class="footer__fleet-status__indicator">
+          <p class="footer__fleet-status__indicator-desc">shield integrity 100%</p>
+          <meter type="range" min="0" max="17" value="17" class="footer__fleet-status__indicator-bar">
+        </div>
+      </section>
+    </footer>
   </body>
 </html>
