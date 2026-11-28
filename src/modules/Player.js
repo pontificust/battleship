@@ -59,7 +59,7 @@ export class Player {
   };
 
   attack(testCoord) {
-    if(this.isReal) {
+    if (this.isReal) {
       this.enemyBoard.receiveAttack(testCoord);
       return;
     }
