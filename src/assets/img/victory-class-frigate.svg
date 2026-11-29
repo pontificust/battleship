@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100" fill="none">
+  <defs>
+    <linearGradient id="vic-fill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f6ba8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.14" />
+    </linearGradient>
+    <filter id="vic-glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="1.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#vic-glow)" stroke="#52d1ff" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Корпус с боковыми стабилизаторами -->
+    <path fill="url(#vic-fill)" stroke-width="1.8"
+          d="M388 50 L148 22 L128 10 L74 10 L86 23 L24 24 L16 32 L16 68 L24 76 L86 77 L74 90 L128 90 L148 78 Z" />
+
+    <!-- Внутренняя палуба и каркас -->
+    <path stroke-width="1.1" opacity="0.8" d="M334 50 L62 28 L62 72 Z" />
+    <path stroke="#7ce0ff" stroke-width="0.9" opacity="0.55"
+          d="M16 50H386 M124 10L94 23 M124 90L94 77 M180 25.73V74.27 M235 32.15V67.85 M290 38.57V61.43 M340 44.4V55.6" />
+
+    <!-- Мостик -->
+    <rect x="52" y="34" width="12" height="32" rx="2" fill="#1e8cd4" fill-opacity="0.45" stroke-width="1.2" />
+    <circle cx="58" cy="38" r="3" fill="#52d1ff" fill-opacity="0.35" stroke-width="1" />
+    <circle cx="58" cy="62" r="3" fill="#52d1ff" fill-opacity="0.35" stroke-width="1" />
+
+    <!-- Двигатели -->
+    <g fill="#7ce0ff" fill-opacity="0.45" stroke-width="1.1">
+      <rect x="10" y="34" width="6" height="9" rx="1.5" />
+      <rect x="10" y="45.5" width="6" height="9" rx="1.5" />
+      <rect x="10" y="57" width="6" height="9" rx="1.5" />
+    </g>
+  </g>
+</svg>

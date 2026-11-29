@@ -513,10 +513,10 @@ body {
   height: 100vh;
   display: grid;
   grid-template: auto 1fr auto / 4fr 1fr;
-  grid-template-areas: 
-  "header header"
-  "main aside"
-  "footer footer";
+  grid-template-areas:
+    "header header"
+    "main aside"
+    "footer footer";
   text-transform: uppercase;
   font-family: "Share Tech Mono", sans-serif;
   font-size: 1.6rem;
@@ -559,7 +559,7 @@ body {
   position: relative;
 }
 
-.header__turn-desc::before{
+.header__turn-desc::before {
   position: absolute;
   content: "\25B6";
   top: 50%;
@@ -581,14 +581,12 @@ body {
 
 /* header styles end */
 
-
 /* main styles start */
 
 .main {
   grid-area: main;
 }
 /* main styles end */
-
 
 /* aside styles start */
 
@@ -597,10 +595,80 @@ body {
 }
 /* aside styles end */
 
-
 /* footer styles start */
 
 .footer {
   grid-area: footer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 2rem;
 }
+
+.footer__telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.footer__telemetry-status {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  background-color: #6ee883;
+  border-radius: 100px;
+}
+
+.footer__telemetry-ping__wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #6ee883;
+}
+
+.footer__ping {
+  text-transform: lowercase;
+}
+
+.footer__controls {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__control-btn {
+  font-size: 2rem;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  letter-spacing: 1px;
+}
+
+.footer__panel-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer__health {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.footer__health-caption {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.footer__indicator-bar {
+  width: 100%;
+}
+
 /* footer styles end */

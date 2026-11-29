@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="ship-blue-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7cd8ff" />
+      <stop offset="100%" stop-color="#228cd6" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#ship-blue-grad)"
+        d="M12 2.2C13.6 5.5 14.4 8.5 14.6 11.2C17.4 12.6 19.2 15 19 17.6C18.8 18.7 17.8 19.2 16.7 18.7L14.5 17.6L14.2 19.8L12.9 20.8L12 20.3L11.1 20.8L9.8 19.8L9.5 17.6L7.3 18.7C6.2 19.2 5.2 18.7 5 17.6C4.8 15 6.6 12.6 9.4 11.2C9.6 8.5 10.4 5.5 12 2.2Z" />
+  <path fill="#bae9ff" opacity="0.55" d="M12 5.5L13.1 13.5L12 17.5L10.9 13.5Z" />
+</svg>
