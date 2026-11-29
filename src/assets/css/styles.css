@@ -520,6 +520,11 @@ body {
   text-transform: uppercase;
   font-family: "Share Tech Mono", sans-serif;
   font-size: 1.6rem;
+  background-image: url("../img/background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: white;
 }
 
 /* header styles start */
