@@ -532,6 +532,8 @@ body {
 /* header styles start */
 
 .header {
+  padding: 2rem;
+  gap: 2rem;
   grid-area: header;
   width: 100%;
   display: grid;
@@ -539,10 +541,76 @@ body {
   align-items: center;
 }
 
-.header__logo-wrapper {
+:is(.header__logo-wrapper, .header__turn-wrapper, .header__menu-wrapper) {
   display: flex;
+  position: relative;
+  z-index: 1;
+  padding: 1.6rem 3.2rem;
+
+
+  --cut-tr: var(--cut);
+  --cut-tl: var(--cut);
+  --cut-bl: var(--cut);
+  --cut-br: var(--cut);
+  --background-light: linear-gradient(
+    var(--angle, 180deg),
+    var(--background-color),
+    rgba(35, 55, 80, 0.5)
+  );
+  --background-dark: linear-gradient(
+    180deg,
+    rgba(11, 18, 29, 0.92),
+    rgba(6, 10, 17, 0.96)
+  );
+  --border: 1.5px;
+  --panel-clip: polygon(
+    var(--cut-tl, var(--cut, 1rem)) 0,
+    calc(100% - var(--cut-tr, var(--cut, 1rem))) 0,
+    100% var(--cut-tr, var(--cut, 1rem)),
+    100% calc(100% - var(--cut-br, var(--cut, 1rem))),
+    calc(100% - var(--cut-br, var(--cut, 1rem))) 100%,
+    var(--cut-bl, var(--cut, 1rem)) 100%,
+    0 calc(100% - var(--cut-bl, var(--cut, 1rem))),
+    0 var(--cut-tl, var(--cut, 1rem))
+  );
+}
+
+:is(
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
+)::before,
+:is(
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
+)::after {
+  content: "";
+  position: absolute;
+  clip-path: var(--panel-clip);
+}
+
+:is(
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
+):before {
+  inset: 0;
+  z-index: -2;
+  background: var(--background-light);
+}
+
+:is(.header__logo-wrapper, .header__turn-wrapper, .header__menu-wrapper):after {
+  z-index: -1;
+  inset: var(--border);
+  background: var(--background-dark);
+}
+
+.header__logo-wrapper {
+  --cut-br: 2.8rem;
   align-items: center;
   gap: 1.6rem;
+  min-width: 80%;
 }
 
 .header__logo-caption,
@@ -572,9 +640,11 @@ body {
 }
 
 .header__menu-wrapper {
-  display: flex;
+  --cut-bl: 2.8rem;
   gap: 1.6rem;
-  justify-self: end;
+  min-height: 100%;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .header__menu-button {
@@ -680,7 +750,6 @@ body {
   content: "";
   position: absolute;
   clip-path: var(--panel-clip);
-  transition: all 0.3s linear;
 }
 
 :is(
@@ -773,7 +842,9 @@ body {
   padding: 1rem 2rem;
   --cut: 1rem;
   --angle: 180deg;
-  transition: color 0.3s linear, filter 0.3s linear;
+  transition:
+    color 0.3s linear,
+    filter 0.3s linear;
 }
 
 .footer__control-btn:hover {
