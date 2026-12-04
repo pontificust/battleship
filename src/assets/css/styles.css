@@ -493,12 +493,15 @@ video {
   --telemetry-font-size: clamp(1rem, 0.85vw, 1.2rem);
   --primary-amber-color: #e89c38;
   --primary-cyan-color: #38c6ff;
+  --gradient-color-main: rgba(56, 198, 255, 0.7);
+  --gradient-color-aside: rgba(232, 156, 56, 0.7);
   --panel-bg: rgba(8, 14, 24, 0.88);
   --cell-size: clamp(2.6rem, min(2.6vw, 4.6vh), 4.8rem);
   --hud-gap: clamp(0.8rem, 1.1vw, 2rem);
   --panel-pad-y: clamp(0.8rem, 1.2vh, 1.6rem);
   --panel-pad-x: clamp(1.4rem, 1.8vw, 3.2rem);
   --cut-lg: clamp(1.6rem, 1.8vw, 2.8rem);
+  --aside-padding: clamp(1rem, 2.5vh, 3rem) clamp(1.2rem, 1.8vw, 3.2rem);
 }
 
 html {
@@ -519,7 +522,7 @@ body {
   width: 100%;
   min-height: 100vh;
   display: grid;
-  grid-template: auto 1fr auto / 1fr minmax(28rem, 34rem);
+  grid-template: auto 1fr auto / 1fr minmax(29rem, 45rem);
   grid-template-areas:
     "header header"
     "main aside"
@@ -547,67 +550,7 @@ body {
 }
 
 :is(.header__logo-wrapper, .header__turn-wrapper, .header__menu-wrapper) {
-  display: flex;
-  position: relative;
-  z-index: 1;
   padding: var(--panel-pad-y) var(--panel-pad-x);
-
-  --cut-tr: var(--cut);
-  --cut-tl: var(--cut);
-  --cut-bl: var(--cut);
-  --cut-br: var(--cut);
-  --background-light: linear-gradient(
-    var(--angle, 180deg),
-    var(--background-color),
-    rgba(35, 55, 80, 0.5)
-  );
-  --background-dark: linear-gradient(
-    180deg,
-    rgba(11, 18, 29, 0.92),
-    rgba(6, 10, 17, 0.96)
-  );
-  --border: 1.5px;
-  --panel-clip: polygon(
-    var(--cut-tl, var(--cut, 1rem)) 0,
-    calc(100% - var(--cut-tr, var(--cut, 1rem))) 0,
-    100% var(--cut-tr, var(--cut, 1rem)),
-    100% calc(100% - var(--cut-br, var(--cut, 1rem))),
-    calc(100% - var(--cut-br, var(--cut, 1rem))) 100%,
-    var(--cut-bl, var(--cut, 1rem)) 100%,
-    0 calc(100% - var(--cut-bl, var(--cut, 1rem))),
-    0 var(--cut-tl, var(--cut, 1rem))
-  );
-}
-
-:is(
-  .header__logo-wrapper,
-  .header__turn-wrapper,
-  .header__menu-wrapper
-)::before,
-:is(
-  .header__logo-wrapper,
-  .header__turn-wrapper,
-  .header__menu-wrapper
-)::after {
-  content: "";
-  position: absolute;
-  clip-path: var(--panel-clip);
-}
-
-:is(
-  .header__logo-wrapper,
-  .header__turn-wrapper,
-  .header__menu-wrapper
-):before {
-  inset: 0;
-  z-index: -2;
-  background: var(--background-light);
-}
-
-:is(.header__logo-wrapper, .header__turn-wrapper, .header__menu-wrapper):after {
-  z-index: -1;
-  inset: var(--border);
-  background: var(--background-dark);
 }
 
 .header__logo-wrapper {
@@ -667,6 +610,24 @@ body {
   justify-content: space-around;
   align-items: center;
   grid-area: main;
+  font-size: var(--captions-font-size);
+}
+
+.main__board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main__board-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--primary-cyan-color);
+}
+
+.main__board-caption.enemy {
+  color: var(--primary-amber-color);
 }
 
 .main__board-cells__wrapper {
@@ -727,6 +688,89 @@ body {
 
 .aside {
   grid-area: aside;
+  padding: var(--aside-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-pad-x);
+  font-size: var(--telemetry-font-size);
+}
+
+:is(.aside__log, .aside__health) {
+  padding: var(--panel-pad-y) var(--panel-pad-x);
+  --background-color: var(--primary-amber-color);
+}
+
+.aside__log,
+.aside__health {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hud-gap);
+}
+
+.aside__log-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aside__log-name__wrapper,
+.aside__health-caption {
+  display: flex;
+  font-size: var(--captions-font-size);
+  white-space: nowrap;
+  align-items: center;
+  gap: var(--hud-gap);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.aside__log-close {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  border: none;
+  font-size: inherit;
+  opacity: 0.7;
+  text-transform: uppercase;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.3s linear;
+}
+
+.aside__log-close:hover {
+  color: var(--primary-amber-color);
+}
+
+.aside__log-events,
+.aside__health-ships {
+  list-style: none;
+}
+
+.aside__health-ships {
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-pad-y);
+}
+
+.aside__log-event,
+.aside__health-ship {
+  display: flex;
+  align-items: center;
+  gap: var(--hud-gap);
+}
+
+.aside__health-ship__info{
+  width: 100%;
+}
+
+.aside__health-ship__name {
+  display: flex;
+  justify-content: space-between;
+}
+
+.aside__health-bar {
+  width: 100%;
 }
 /* aside styles end */
 
@@ -740,18 +784,17 @@ body {
   gap: var(--hud-gap);
 }
 
-@property --background-color {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: rgba(56, 198, 255, 0.7);
-}
-
 :is(
   .footer__telemetry,
   .footer__health,
   .footer__panel,
   .footer__controls,
-  .footer__control-btn
+  .footer__control-btn,
+  .aside__log,
+  .aside__health,
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
 ) {
   display: flex;
   position: relative;
@@ -761,9 +804,11 @@ body {
   --cut-tl: var(--cut);
   --cut-bl: var(--cut);
   --cut-br: var(--cut);
+  --gradient-color: var(--gradient-color-main);
+
   --background-light: linear-gradient(
     var(--angle, 180deg),
-    var(--background-color),
+    var(--gradient-color),
     rgba(35, 55, 80, 0.5)
   );
   --background-dark: linear-gradient(
@@ -799,14 +844,24 @@ body {
   .footer__health,
   .footer__panel,
   .footer__controls,
-  .footer__control-btn
+  .footer__control-btn,
+  .aside__log,
+  .aside__health,
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
 )::before,
 :is(
   .footer__telemetry,
   .footer__health,
   .footer__panel,
   .footer__controls,
-  .footer__control-btn
+  .footer__control-btn,
+  .aside__log,
+  .aside__health,
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
 )::after {
   content: "";
   position: absolute;
@@ -818,7 +873,12 @@ body {
   .footer__health,
   .footer__panel,
   .footer__controls,
-  .footer__control-btn
+  .footer__control-btn,
+  .aside__log,
+  .aside__health,
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
 )::before {
   inset: 0;
   z-index: -2;
@@ -830,11 +890,21 @@ body {
   .footer__health,
   .footer__panel,
   .footer__controls,
-  .footer__control-btn
+  .footer__control-btn,
+  .aside__log,
+  .aside__health,
+  .header__logo-wrapper,
+  .header__turn-wrapper,
+  .header__menu-wrapper
 )::after {
   z-index: -1;
   inset: var(--border);
   background: var(--background-dark);
+}
+
+:is(.aside__log, .aside__health) {
+  padding: var(--panel-pad-y) var(--panel-pad-x);
+  --gradient-color: var(--gradient-color-aside);
 }
 
 .footer__telemetry-status {

@@ -53,8 +53,8 @@
     <main class="main">
       <section class="main__board">
         <div class="main__board-caption">
-          <img src="#" alt="" class="main__board-icon">
-          <h2 class="main__board-name"></h2>
+          <img src="./assets/img/star-destroyer.svg" alt="player fleet" class="main__board-icon">
+          <h2 class="main__board-name">player fleet</h2>
         </div>
           <div class="main__board-cells__wrapper">
             <ul class="main__board-letters">
@@ -65,9 +65,9 @@
               <li class="main__board-letter">E</li>
               <li class="main__board-letter">F</li>
               <li class="main__board-letter">G</li>
+              <li class="main__board-letter">H</li>
               <li class="main__board-letter">I</li>
               <li class="main__board-letter">J</li>
-              <li class="main__board-letter">K</li>
             </ul>
             <ul class="main__board-digits">
               <li class="main__board-digit">1</li>
@@ -185,12 +185,12 @@
             </ul>
           </div>
       </section>
-            <section class="main__board">
-        <div class="main__board-caption">
-          <img src="#" alt="" class="main__board-icon">
-          <h2 class="main__board-name"></h2>
+            <section class="main__board enemy">
+        <div class="main__board-caption enemy">
+          <img src="./assets/img/enemy.svg" alt="enemy fleet" class="main__board-icon enemy">
+          <h2 class="main__board-name enemy">enemy fleet</h2>
         </div>
-          <div class="main__board-cells__wrapper">
+          <div class="main__board-cells__wrapper enemy">
             <ul class="main__board-letters">
               <li class="main__board-letter">A</li>
               <li class="main__board-letter">B</li>
@@ -199,9 +199,9 @@
               <li class="main__board-letter">E</li>
               <li class="main__board-letter">F</li>
               <li class="main__board-letter">G</li>
+              <li class="main__board-letter">H</li>
               <li class="main__board-letter">I</li>
               <li class="main__board-letter">J</li>
-              <li class="main__board-letter">K</li>
             </ul>
             <ul class="main__board-digits">
               <li class="main__board-digit">1</li>
@@ -320,7 +320,114 @@
           </div>
       </section>
     </main>
-    <aside class="aside"></aside>
+    <aside class="aside">
+      <section class="aside__log">
+        <div class="aside__log-caption">
+          <div class="aside__log-name__wrapper">
+            <img src="./assets/img/combat-log.svg" alt="log" class="aside__log-name__img">
+            <h3 class="aside__log-name">combat log</h3>
+          </div>
+          <button class="aside__log-close">
+            <span>clear</span>
+            <img src="./assets/img/clear.svg" alt="" class="aside__log-close__icon"></button>
+        </div>
+        <ul class="aside__log-events">
+          <li class="aside__log-event">
+            <img src="./assets/img/hit.svg" alt="hit" class="aside__log-event__icon">
+            <span data-id="time">14:32:11</span>
+            <span data-id="event">Hit on E-7</span>
+          </li>
+          <li class="aside__log-event">
+            <img src="./assets/img/hit.svg" alt="hit" class="aside__log-event__icon">
+            <span data-id="time">14:32:11</span>
+            <span data-id="event">Hit on E-7</span>
+          </li>
+          <li class="aside__log-event">
+            <img src="./assets/img/miss.svg" alt="miss" class="aside__log-event__icon">
+            <span data-id="time">14:32:11</span>
+            <span data-id="event">Hit on E-7</span>
+          </li>
+          <li class="aside__log-event">
+            <img src="./assets/img/hit.svg" alt="hit" class="aside__log-event__icon">
+            <span data-id="time">14:32:11</span>
+            <span data-id="event">Hit on E-7</span>
+          </li>
+          <li class="aside__log-event">
+            <img src="./assets/img/miss.svg" alt="miss" class="aside__log-event__icon">
+            <span data-id="time">14:32:11</span>
+            <span data-id="event">Hit on E-7</span>
+          </li>
+          <li class="aside__log-event">
+            <img src="./assets/img/miss.svg" alt="" class="aside__log-event__icon">
+            <span data-id="time">14:32:11</span>
+            <span data-id="event">Hit on E-7</span>
+          </li>
+          <li class="aside__log-event">
+            <img src="./assets/img/miss.svg" alt="" class="aside__log-event__icon">
+            <span data-id="time">14:32:11</span>
+            <span data-id="event">Hit on E-7</span>
+          </li>
+        </ul>
+      </section>
+      <section class="aside__health">
+        <div class="aside__health-caption">
+          <img src="./assets/img/fleet-health.svg" alt="" class="aside__health-icon">
+          <h2 class="aside__health-name">fleet health</h2>
+        </div>
+        <ul class="aside__health-ships">
+          <li class="aside__health-ship">
+            <img src="./assets/img/imperial-star-destroyer-sm.svg" alt="" class="aside__heath-ship__icon">
+            <div class="aside__health-ship__info">
+              <p class="aside__health-ship__name">
+                <span data-id="name">imperial star destroyer</span>
+                <span data-id="health">0%</span>
+              </p>
+              <meter value="0" class="aside__health-bar"></meter>
+            </div>
+          </li>
+          <li class="aside__health-ship">
+            <img src="./assets/img/victory-class-frigate-sm.svg" alt="" class="aside__heath-ship__icon">
+            <div class="aside__health-ship__info">
+              <p class="aside__health-ship__name">
+                <span data-id="name">victory-class frigate</span>
+                <span data-id="health">50%</span>
+              </p>
+              <meter value="50" class="aside__health-bar"></meter>
+            </div>
+          </li>
+          <li class="aside__health-ship">
+            <img src="./assets/img/tie-defender-squadron-sm.svg" alt="" class="aside__heath-ship__icon">
+            <div class="aside__health-ship__info">
+              <p class="aside__health-ship__name">
+                <span data-id="name">tie defender squadron</span>
+                <span data-id="health">75%</span>
+              </p>
+              <meter value="75" class="aside__health-bar"></meter>
+            </div>
+          </li>
+          <li class="aside__health-ship">
+            <img src="./assets/img/lambda-class-shuttle-sm.svg" alt="" class="aside__heath-ship__icon">
+            <div class="aside__health-ship__info">
+              <p class="aside__health-ship__name">
+                <span data-id="name">lambda-class shuttle</span>
+                <span data-id="health">100%</span>
+              </p>
+              <meter value="100" class="aside__health-bar"></meter>
+            </div>
+          </li>
+          <li class="aside__health-ship">
+            <img src="./assets/img/interdictor-cruiser-sm.svg" alt="" class="aside__heath-ship__icon">
+            <div class="aside__health-ship__info">
+              <p class="aside__health-ship__name">
+                <span data-id="name">interdictor cruiser</span>
+                <span data-id="health">25%</span>
+              </p>
+              <meter value="25" class="aside__health-bar"></meter>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </aside>
     <footer class="footer">
       <section class="footer__telemetry">
         <p class="footer__telemetry-status">
