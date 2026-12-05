@@ -1,5 +1,3 @@
-import { Gameboard } from "./Gameboard.js";
-
 export class Player {
   #oneHitCost = 100;
   #maxScore = 1700;

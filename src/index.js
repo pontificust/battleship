@@ -7,27 +7,54 @@ document.addEventListener("DOMContentLoaded", () => {
   let computerPlayer, realPlayer, computerPlayerBoard, realPlayerBoard;
 
   const ships = [
-  {name: "lambda-class-shuttle", length: 2},
-  {name: "tie-defender-squadron", length: 3},
-  {name: "interdictor-cruiser", length: 3},
-  {name: "victory-class-frigate", length: 4},
-  {name: "imperial-star-destroyer", length: 5},
-];
+    { name: "lambda-class-shuttle", length: 2 },
+    { name: "tie-defender-squadron", length: 3 },
+    { name: "interdictor-cruiser", length: 3 },
+    { name: "victory-class-frigate", length: 4 },
+    { name: "imperial-star-destroyer", length: 5 },
+  ];
+
   computerPlayerBoard = new Gameboard();
   realPlayerBoard = new Gameboard();
-  computerPlayer = new Player("computerPlayer", false, computerPlayerBoard, realPlayerBoard);
-  realPlayer = new Player("realPlayer", true, realPlayerBoard, computerPlayerBoard);
-  realPlayerBoard.addEventListener("placeShip", (e) => {
-    console.log('adsfa')
-    eventHandler.placeShip(e)
+  computerPlayer = new Player(
+    "computerPlayer",
+    false,
+    computerPlayerBoard,
+    realPlayerBoard,
+  );
+  realPlayer = new Player(
+    "realPlayer",
+    true,
+    realPlayerBoard,
+    computerPlayerBoard,
+  );
+  const boards = [computerPlayerBoard, realPlayerBoard];
+  boards.forEach((board) => {
+    board.addEventListener("placeShip", (e) => {
+      eventHandler.renderShip(e);
+    });
+
+    board.addEventListener("fleetIsReady", () => {
+      let isEnemy = false;
+      if(realPlayer.enemyBoard === board) isEnemy = true;
+      eventHandler.renderBoard(isEnemy);
+    });
+
+    board.addEventListener("hit", (e) => {
+      eventHandler.hitShip(e);
+    });
+
+    board.addEventListener("miss", (e) => {
+      eventHandler.miss(e);
+    });
+
+    board.addEventListener("sunk", (e) => {
+      eventHandler.endGame(e);
+    });
   });
 
-  ships.forEach(({name, length}, idx) => {
+  ships.forEach(({ name, length }, idx) => {
     computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
     realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
   });
-
-  // document.addEventListener("hit", (e) => render(e));
-  // document.addEventListener("miss", (e) => render(e));
-  // document.addEventListener("sunk", (e) => render(e));
 });

@@ -10,7 +10,6 @@ export const createElement = ({ tag, content, attributes }) => {
   }
 
   if(attributes && attributes.style) {
-    console.log(attributes.style)
     attributes.style.forEach(({name, value}) => element.style.setProperty(`--${name}`, value));
   }
 

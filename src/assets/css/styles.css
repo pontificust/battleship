@@ -645,6 +645,12 @@ body {
   grid-template: repeat(10, var(--cell-size)) / repeat(10, var(--cell-size));
 }
 
+.main__board-cell__img {
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+}
+
 .main__board-ship {
   pointer-events: none;
   grid-column-start: var(--x-coord);

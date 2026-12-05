@@ -15,6 +15,17 @@ import imperialImg from "../assets/img/imperial-star-destroyer.svg";
 };
 
 export class Render {
+  renderBoard = (isEnemy) => {
+    const boardClass = isEnemy ? ".main__board-cells.enemy" : ".main__board-cells";
+    const boardCells = document.querySelector(boardClass);
+    for(let i = 0; i <= 9; i += 1) {
+      for(let j = 0; j <= 9; j += 1) {
+        const li = createElement(new Element("li", null, { className: `main__board-cell${isEnemy ? " enemy" : ""}`, x: i, y: j}));
+        boardCells.appendChild(li);
+      }
+    }
+  };
+
   renderShip = ({ shipLength, firstPoint, dir, shipName }) => {
     const boardShips = document.querySelector(".main__board-ships");
     const [, dy] = dir;

@@ -73,6 +73,12 @@ export class Gameboard extends EventTarget {
     this.dispatchEvent(
       this.#createEvent("placeShip", { shipLength, firstPoint, dir, shipName }),
     );
+
+    if(this.map.size === 17) {
+      this.dispatchEvent(
+      this.#createEvent("fleetIsReady", { }),
+    );
+    }
   }
 
   receiveAttack(attackPoint) {
