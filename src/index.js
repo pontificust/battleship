@@ -1,19 +1,33 @@
 import "./assets/css/styles.css";
-import { Gameboard, Player, render } from "./modules/modules.js";
+import { EventHandler, Gameboard, Player, Render } from "./modules/modules.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  let player1, player2, board1, board2;
+  const render = new Render();
+  const eventHandler = new EventHandler(render);
+  let computerPlayer, realPlayer, computerPlayerBoard, realPlayerBoard;
 
-  const lengths = [2, 3, 3, 4, 5];
-  board1 = new Gameboard();
-  board2 = new Gameboard();
-  player1 = new Player("player1", false, board1, board2);
-  player2 = new Player("player2", true, board2, board1);
-
-  lengths.forEach((length, idx) => {
-    board1.placeShip(length, [idx * 2, 0], [0, 1]);
-    board2.placeShip(length, [idx * 2, 0], [0, 1]);
+  const ships = [
+  {name: "lambda-class-shuttle", length: 2},
+  {name: "tie-defender-squadron", length: 3},
+  {name: "interdictor-cruiser", length: 3},
+  {name: "victory-class-frigate", length: 4},
+  {name: "imperial-star-destroyer", length: 5},
+];
+  computerPlayerBoard = new Gameboard();
+  realPlayerBoard = new Gameboard();
+  computerPlayer = new Player("computerPlayer", false, computerPlayerBoard, realPlayerBoard);
+  realPlayer = new Player("realPlayer", true, realPlayerBoard, computerPlayerBoard);
+  realPlayerBoard.addEventListener("placeShip", (e) => {
+    console.log('adsfa')
+    eventHandler.placeShip(e)
   });
 
-  render([board1, board2]);
+  ships.forEach(({name, length}, idx) => {
+    computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
+    realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
+  });
+
+  // document.addEventListener("hit", (e) => render(e));
+  // document.addEventListener("miss", (e) => render(e));
+  // document.addEventListener("sunk", (e) => render(e));
 });

@@ -1,4 +1,7 @@
 export { Ship } from "./Ship.js";
 export { Gameboard } from "./Gameboard.js";
 export { Player } from "./Player.js";
-export { render } from "./render.js";
+export { EventHandler } from "./EventHandler.js";
+export { Render } from "./Render.js";
+export { createElement } from "./createElement.js";
+export { Element } from "./Element.js";

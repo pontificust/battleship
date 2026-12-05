@@ -57,8 +57,8 @@ export class Gameboard extends EventTarget {
     }
   }
 
-  placeShip(shipLength, firstPoint, dir) {
-    const ship = new Ship(shipLength);
+  placeShip(shipLength, firstPoint, dir, shipName) {
+    const ship = new Ship(shipLength, shipName);
     this.#checkInput(shipLength, firstPoint, dir);
 
     const [x, y] = firstPoint;
@@ -69,6 +69,10 @@ export class Gameboard extends EventTarget {
 
       this.map.set(currentPointSerialized, ship);
     }
+
+    this.dispatchEvent(
+      this.#createEvent("placeShip", { shipLength, firstPoint, dir, shipName }),
+    );
   }
 
   receiveAttack(attackPoint) {

@@ -1,5 +1,5 @@
 export class Ship {
-  constructor(length) {
+  constructor(length, name) {
     if (!Number.isInteger(length))
       throw new TypeError("Please, input a correct positive digit");
 
@@ -9,6 +9,7 @@ export class Ship {
       );
 
     this.length = length;
+    this.name = name;
     this.hits = 0;
   }
 
