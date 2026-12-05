@@ -638,14 +638,63 @@ body {
     "letters cells";
 }
 
-:is(.main__board-cells, .main__board-digits, .main__board-letters) {
-  list-style: none;
-}
-
+.main__board-ships,
 .main__board-cells {
   grid-area: cells;
   display: grid;
   grid-template: repeat(10, var(--cell-size)) / repeat(10, var(--cell-size));
+}
+
+.main__board-ship {
+  pointer-events: none;
+  grid-column-start: var(--x-coord);
+  grid-column-end: span var(--x-length, 1);
+  grid-row-start: var(--y-coord);
+  grid-row-end: span var(--y-length, 1);
+}
+
+.vertical {
+  transform-origin: calc(var(--cell-size) * 0.5) 50%;
+  transform: rotate(90deg);
+}
+
+.main__board-ship img {
+  height: var(--cell-size);
+  width: calc(var(--cell-size) * var(--y-length, var(--x-length)));
+}
+
+.main__board-ship:nth-child(1) {
+  --x-coord: 2;
+  --y-coord: 2;
+  --y-length: 3;
+}
+
+.main__board-ship:nth-child(2) {
+  --x-coord: 4;
+  --y-coord: 4;
+  --y-length: 3;
+}
+
+.main__board-ship:nth-child(3) {
+  --x-coord: 6;
+  --y-coord: 6;
+  --y-length: 2;
+}
+
+.main__board-ship:nth-child(4) {
+  --x-coord: 4;
+  --y-coord: 2;
+  --x-length: 4;
+}
+
+.main__board-ship:nth-child(5) {
+  --x-coord: 3;
+  --y-coord: 9;
+  --x-length: 5;
+}
+
+:is(.main__board-cells, .main__board-digits, .main__board-letters, .main__board-ships) {
+  list-style: none;
 }
 
 .main__board-digits {
@@ -676,11 +725,23 @@ body {
   border-color: var(--primary-amber-color);
   background-color: rgba(232, 156, 56, 0.1);
   cursor: pointer;
-  transition: filter 0.3s linear;;
+  transition: filter 0.3s linear;
 }
 
 .main__board-cell.enemy:hover {
   filter: brightness(1.5);
+}
+
+.main__board-cell.hit {
+  background-color: red;
+}
+
+.main__board-cell.ship {
+  background-color: #38c6ff;
+}
+
+.main__board-cell.miss {
+  background-color: wheat;
 }
 /* main styles end */
 
@@ -760,7 +821,7 @@ body {
   gap: var(--hud-gap);
 }
 
-.aside__health-ship__info{
+.aside__health-ship__info {
   width: 100%;
 }
 
