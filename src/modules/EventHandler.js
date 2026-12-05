@@ -7,6 +7,9 @@ export class EventHandler {
         this.renderBoard = (isEnemy) => {
             this.render.renderBoard(isEnemy);
         };
+        this.hitShip = (e, isEnemy) => {
+            this.render.renderHit(e.detail, isEnemy);
+        };
     }
 
 }

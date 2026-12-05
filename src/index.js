@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     computerPlayerBoard,
   );
   const boards = [computerPlayerBoard, realPlayerBoard];
+
   boards.forEach((board) => {
     board.addEventListener("placeShip", (e) => {
       eventHandler.renderShip(e);
@@ -36,12 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     board.addEventListener("fleetIsReady", () => {
       let isEnemy = false;
-      if(realPlayer.enemyBoard === board) isEnemy = true;
+      if (realPlayer.enemyBoard === board) isEnemy = true;
       eventHandler.renderBoard(isEnemy);
     });
 
     board.addEventListener("hit", (e) => {
-      eventHandler.hitShip(e);
+      let isEnemy = false;
+      if (realPlayer.enemyBoard === board) isEnemy = true;
+      eventHandler.hitShip(e, isEnemy);
     });
 
     board.addEventListener("miss", (e) => {
@@ -57,4 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
     computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
     realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
   });
+
+  realPlayerBoard.receiveAttack([0, 0]);
 });

@@ -4,23 +4,46 @@ import tieImg from "../assets/img/tie-defender-squadron.svg";
 import interdictorImg from "../assets/img/interdictor-cruiser.svg";
 import victoryImg from "../assets/img/victory-class-frigate.svg";
 import imperialImg from "../assets/img/imperial-star-destroyer.svg";
+import hitImg from "../assets/img/hit.svg";
 
-
-  const SHIP_IMAGES = {
+const IMAGES = {
   "lambda-class-shuttle": lambdaImg,
   "tie-defender-squadron": tieImg,
   "interdictor-cruiser": interdictorImg,
   "victory-class-frigate": victoryImg,
   "imperial-star-destroyer": imperialImg,
+  "hit": hitImg
 };
 
 export class Render {
+  renderHit = ({ attackPoint }, isEnemy) => {
+    const [x, y] = attackPoint;
+    const hitSelector = isEnemy
+      ? `.main__board-cell.enemy[x="${x}"][y="${y}"]`
+      : `.main__board-cell[x="${x}"][y="${y}"]`;
+
+    const hitCell = document.querySelector(hitSelector);
+    const hitImg = createElement(new Element("img", null, {
+      className: "main__board-cell__img",
+      src: IMAGES["hit"]
+    }));
+    hitCell.appendChild(hitImg);
+  };
+
   renderBoard = (isEnemy) => {
-    const boardClass = isEnemy ? ".main__board-cells.enemy" : ".main__board-cells";
+    const boardClass = isEnemy
+      ? ".main__board-cells.enemy"
+      : ".main__board-cells";
     const boardCells = document.querySelector(boardClass);
-    for(let i = 0; i <= 9; i += 1) {
-      for(let j = 0; j <= 9; j += 1) {
-        const li = createElement(new Element("li", null, { className: `main__board-cell${isEnemy ? " enemy" : ""}`, x: i, y: j}));
+    for (let i = 0; i <= 9; i += 1) {
+      for (let j = 0; j <= 9; j += 1) {
+        const li = createElement(
+          new Element("li", null, {
+            className: `main__board-cell${isEnemy ? " enemy" : ""}`,
+            x: i,
+            y: j,
+          }),
+        );
         boardCells.appendChild(li);
       }
     }
@@ -38,10 +61,12 @@ export class Render {
     ];
     const li = new Element(
       "li",
-      [new Element("img", "", {
-        className: `main__board-img${isVertical ? " vertical" : ""}`,
-        src: SHIP_IMAGES[shipName]
-      })],
+      [
+        new Element("img", "", {
+          className: `main__board-img${isVertical ? " vertical" : ""}`,
+          src: IMAGES[shipName],
+        }),
+      ],
       { className: "main__board-ship", style: style },
     );
 
