@@ -9,21 +9,23 @@ const SHIPS = [
 export class GameController {
   constructor(Render, Player, Gameboard) {
     this.isOver = false;
+    this.isStart = false;
     this.render = new Render();
     this.realPlayerBoard = new Gameboard();
     this.computerPlayerBoard = new Gameboard();
     this.realPlayer = new Player(
-        "John",
-        true,
-        this.realPlayerBoard,
-        this.computerPlayerBoard,
+      "John",
+      true,
+      this.realPlayerBoard,
+      this.computerPlayerBoard,
     );
     this.computerPlayer = new Player(
-        "AI",
-        false,
-        this.computerPlayerBoard,
-        this.realPlayerBoard,
+      "AI",
+      false,
+      this.computerPlayerBoard,
+      this.realPlayerBoard,
     );
+    this.currentPlayer = this.realPlayer;
     this.boards = [this.realPlayerBoard, this.computerPlayerBoard];
     this.renderShip = (e) => {
       this.render.renderShip(e.detail);
@@ -64,17 +66,43 @@ export class GameController {
       this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
     });
 
+    this.computerAttack = () => {
+      const computerBoardElement = document.querySelector(
+        ".main__board-cells.enemy",
+      );
+      this.currentPlayer = this.computerPlayer;
+      computerBoardElement.classList.add("off");
+      setTimeout(() => {
+        this.currentPlayer.attack();
+        this.currentPlayer = this.realPlayer;
+        computerBoardElement.classList.remove("off");
+      }, 2000);
+    };
+
     this.click = {
       attack: (e, isRandom) => {
+        if (!this.isStart) {
+          this.isStart = true;
+        }
+
+        if (
+          this.currentPlayer.score === 1700 ||
+          this.computerPlayer.score === 1700
+        ) {
+          this.isOver = true;
+        }
+
         if (isRandom) {
-          this.realPlayer.attack(null, isRandom);
+          this.currentPlayer.attack(null, isRandom);
+          this.computerAttack();
           return;
         }
         const [x, y] = [
           +e.target.getAttribute("x"),
           +e.target.getAttribute("y"),
         ];
-        this.realPlayer.attack([x, y]);
+        this.currentPlayer.attack([x, y]);
+        this.computerAttack();
       },
     };
   }

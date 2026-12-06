@@ -749,6 +749,10 @@ body {
 .main__board-cell.miss {
   background-color: wheat;
 }
+
+.off {
+  pointer-events: none;
+}
 /* main styles end */
 
 /* aside styles start */

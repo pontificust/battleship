@@ -66,8 +66,8 @@ export class Render {
         const li = createElement(
           new Element("li", null, {
             className: `main__board-cell${isEnemy ? " enemy" : ""}`,
-            x: i,
-            y: j,
+            x: j,
+            y: i,
           }),
         );
         boardCells.appendChild(li);

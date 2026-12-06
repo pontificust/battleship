@@ -10,10 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const gameController = new GameController(Render, Player, Gameboard);
 
   document.addEventListener("click", (e) => {
-    console.log(e.target.classList)
     if (
       !(e.target.classList.contains("main__board-cell") ||
-      e.target.closest("button").getAttribute("data-id"))
+      e.target.closest("button"))
     )
       return;
     if (e.target.classList.contains("main__board-cell")) {
