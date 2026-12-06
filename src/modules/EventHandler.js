@@ -7,17 +7,15 @@ export class EventHandler {
         this.renderBoard = (isEnemy) => {
             this.render.renderBoard(isEnemy);
         };
-        this.hitShip = (e, isEnemy) => {
-            this.render.renderAttack(e.detail, isEnemy, true);
-        };
-        this.missAttack = (e, isEnemy) => {
-            this.render.renderAttack(e.detail, isEnemy, false);
+        this.renderAttack = (e, isEnemy, isHit) => {
+            this.render.renderAttack(e.detail, isEnemy, isHit);
+            this.render.renderLog(e.detail, isEnemy, isHit);
         };
         this.click = {
             attack: (e, player) => {
                 const [x, y] = [+e.target.getAttribute("x"), +e.target.getAttribute("y")];
                 player.attack([x,y]);
-            },
+            }
         };
     }
 

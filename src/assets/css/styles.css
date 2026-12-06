@@ -756,8 +756,8 @@ body {
 .aside {
   grid-area: aside;
   padding: var(--aside-padding);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
   gap: var(--panel-pad-x);
   font-size: var(--telemetry-font-size);
 }
@@ -772,6 +772,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--hud-gap);
+  max-height: 445px;
 }
 
 .aside__log-caption {
@@ -812,6 +813,10 @@ body {
 .aside__log-events,
 .aside__health-ships {
   list-style: none;
+}
+
+.aside__log-events {
+  overflow-y: auto;
 }
 
 .aside__health-ships {

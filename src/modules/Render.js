@@ -13,11 +13,33 @@ const IMAGES = {
   "interdictor-cruiser": interdictorImg,
   "victory-class-frigate": victoryImg,
   "imperial-star-destroyer": imperialImg,
-  "hit": hitImg,
-  "miss": missImg,
+  hit: hitImg,
+  miss: missImg,
 };
 
+const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+
 export class Render {
+  renderLog = ({ attackPoint }, isEnemy, isHit) => {
+    const combatLog = document.querySelector(".aside__log-events");
+    const [x, y] = attackPoint;
+    const now = new Date();
+    const li = createElement(new Element(
+      "li",
+      [
+        new Element("img", "", {
+          className: "aside__log-event__icon",
+          alt: isHit ? "hit" : "miss",
+          src: isHit ? IMAGES["hit"] : IMAGES["miss"],
+        }),
+        new Element("span", now.toLocaleTimeString("en-GB"), {}),
+        new Element("span", `${isHit ? "hit" : "miss"} on ${COORDS[x]}-${y}`)
+      ],
+      { className: "aside__log-event" },
+    ));
+    combatLog.appendChild(li);
+  };
+
   renderAttack = ({ attackPoint }, isEnemy, isHit) => {
     const [x, y] = attackPoint;
     const hitSelector = isEnemy
@@ -25,10 +47,12 @@ export class Render {
       : `.main__board-cell[x="${x}"][y="${y}"]`;
 
     const hitCell = document.querySelector(hitSelector);
-    const hitImg = createElement(new Element("img", null, {
-      className: "main__board-cell__img",
-      src: isHit ? IMAGES["hit"] : IMAGES["miss"]
-    }));
+    const hitImg = createElement(
+      new Element("img", null, {
+        className: "main__board-cell__img",
+        src: isHit ? IMAGES["hit"] : IMAGES["miss"],
+      }),
+    );
     hitCell.appendChild(hitImg);
   };
 

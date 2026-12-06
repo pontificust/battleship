@@ -44,13 +44,13 @@ document.addEventListener("DOMContentLoaded", () => {
     board.addEventListener("hit", (e) => {
       let isEnemy = false;
       if (realPlayer.enemyBoard === board) isEnemy = true;
-      eventHandler.hitShip(e, isEnemy);
+      eventHandler.renderAttack(e, isEnemy, true);
     });
 
     board.addEventListener("miss", (e) => {
       let isEnemy = false;
       if (realPlayer.enemyBoard === board) isEnemy = true;
-      eventHandler.missAttack(e, isEnemy);
+      eventHandler.renderAttack(e, isEnemy, false);
     });
 
     // board.addEventListener("sunk", (e) => {
