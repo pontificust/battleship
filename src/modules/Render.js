@@ -5,6 +5,7 @@ import interdictorImg from "../assets/img/interdictor-cruiser.svg";
 import victoryImg from "../assets/img/victory-class-frigate.svg";
 import imperialImg from "../assets/img/imperial-star-destroyer.svg";
 import hitImg from "../assets/img/hit.svg";
+import missImg from "../assets/img/miss.svg";
 
 const IMAGES = {
   "lambda-class-shuttle": lambdaImg,
@@ -12,11 +13,12 @@ const IMAGES = {
   "interdictor-cruiser": interdictorImg,
   "victory-class-frigate": victoryImg,
   "imperial-star-destroyer": imperialImg,
-  "hit": hitImg
+  "hit": hitImg,
+  "miss": missImg,
 };
 
 export class Render {
-  renderHit = ({ attackPoint }, isEnemy) => {
+  renderAttack = ({ attackPoint }, isEnemy, isHit) => {
     const [x, y] = attackPoint;
     const hitSelector = isEnemy
       ? `.main__board-cell.enemy[x="${x}"][y="${y}"]`
@@ -25,7 +27,7 @@ export class Render {
     const hitCell = document.querySelector(hitSelector);
     const hitImg = createElement(new Element("img", null, {
       className: "main__board-cell__img",
-      src: IMAGES["hit"]
+      src: isHit ? IMAGES["hit"] : IMAGES["miss"]
     }));
     hitCell.appendChild(hitImg);
   };

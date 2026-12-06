@@ -48,7 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     board.addEventListener("miss", (e) => {
-      eventHandler.miss(e);
+      let isEnemy = false;
+      if (realPlayer.enemyBoard === board) isEnemy = true;
+      eventHandler.missAttack(e, isEnemy);
     });
 
     board.addEventListener("sunk", (e) => {
@@ -62,4 +64,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   realPlayerBoard.receiveAttack([0, 0]);
+  realPlayerBoard.receiveAttack([9, 9]);
 });

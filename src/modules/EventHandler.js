@@ -8,7 +8,10 @@ export class EventHandler {
             this.render.renderBoard(isEnemy);
         };
         this.hitShip = (e, isEnemy) => {
-            this.render.renderHit(e.detail, isEnemy);
+            this.render.renderAttack(e.detail, isEnemy, true);
+        };
+        this.missAttack = (e, isEnemy) => {
+            this.render.renderAttack(e.detail, isEnemy, false);
         };
     }
 
