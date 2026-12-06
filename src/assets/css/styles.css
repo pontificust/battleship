@@ -1027,6 +1027,7 @@ body {
 
 .footer__control {
   justify-self: stretch;
+  z-index: 100;
 }
 
 .footer__control-btn {

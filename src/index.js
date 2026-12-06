@@ -68,7 +68,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("click", (e) => {
     if(e.target.classList.contains("main__board-cell")) {
-      eventHandler.click.attack(e, realPlayer);
+      eventHandler.click.attack(e, realPlayer, false);
+      return;
+    }
+    
+    if(e.target.closest("button").getAttribute("data-id") === "auto") {
+      eventHandler.click.attack(e, realPlayer, true);
     }
   });
 });

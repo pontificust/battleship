@@ -37,8 +37,8 @@ export class Player {
     const { hitCells, missedCells } = this.enemyBoard.attacked;
 
     while (
-      hitCells.has(coordToAttack) ||
-      missedCells.has(coordToAttack) ||
+      hitCells.has(JSON.stringify(coordToAttack)) ||
+      missedCells.has(JSON.stringify(coordToAttack)) ||
       coordToAttack.length === 0
     ) {
       coordToAttack = [this.#randomNumber(0, 9), this.#randomNumber(0, 9)];
@@ -56,8 +56,8 @@ export class Player {
     this.rightAttackDir = null;
   };
 
-  attack(testCoord) {
-    if (this.isReal) {
+  attack(testCoord, isRandom) {
+    if (this.isReal && !isRandom) {
       this.enemyBoard.receiveAttack(testCoord);
       return;
     }
