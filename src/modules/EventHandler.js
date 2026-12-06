@@ -13,6 +13,12 @@ export class EventHandler {
         this.missAttack = (e, isEnemy) => {
             this.render.renderAttack(e.detail, isEnemy, false);
         };
+        this.click = {
+            attack: (e, player) => {
+                const [x, y] = [+e.target.getAttribute("x"), +e.target.getAttribute("y")];
+                player.attack([x,y]);
+            },
+        };
     }
 
 }

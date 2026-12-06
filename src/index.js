@@ -53,9 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
       eventHandler.missAttack(e, isEnemy);
     });
 
-    board.addEventListener("sunk", (e) => {
-      eventHandler.endGame(e);
-    });
+    // board.addEventListener("sunk", (e) => {
+    //   eventHandler.endGame(e);
+    // });
   });
 
   ships.forEach(({ name, length }, idx) => {
@@ -65,4 +65,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   realPlayerBoard.receiveAttack([0, 0]);
   realPlayerBoard.receiveAttack([9, 9]);
+
+  document.addEventListener("click", (e) => {
+    if(e.target.classList.contains("main__board-cell")) {
+      eventHandler.click.attack(e, realPlayer);
+    }
+  });
 });
