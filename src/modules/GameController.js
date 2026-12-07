@@ -49,6 +49,13 @@ export class GameController {
         this.renderBoard(isEnemy);
       });
 
+      board.addEventListener("allSunk", () => {
+        let isEnemy = false;
+        console.log(44334534)
+        if (this.realPlayer.enemyBoard === board) isEnemy = true;
+        this.renderBoard(isEnemy);
+      }); 
+
       board.addEventListener("hit", (e) => {
         let isEnemy = false;
         if (this.realPlayer.enemyBoard === board) isEnemy = true;
@@ -65,6 +72,18 @@ export class GameController {
       this.computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
       this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
     });
+    this.players = [this.realPlayer, this.computerPlayer];
+
+    this.resetGame = () => {
+      this.players.forEach((player) => player.reset());
+      this.boards.forEach((board) => {
+        board.reset();
+      });
+      SHIPS.forEach(({ name, length }, idx) => {
+        this.computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
+        this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
+      });
+    };
 
     this.computerAttack = () => {
       const computerBoardElement = document.querySelector(
@@ -76,7 +95,7 @@ export class GameController {
         this.currentPlayer.attack();
         this.currentPlayer = this.realPlayer;
         computerBoardElement.classList.remove("off");
-      }, 2000);
+      }, 30);
     };
 
     this.click = {
@@ -90,6 +109,7 @@ export class GameController {
           this.computerPlayer.score === 1700
         ) {
           this.isOver = true;
+          this.resetGame();
         }
 
         if (isRandom) {

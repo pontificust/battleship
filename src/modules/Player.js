@@ -136,4 +136,9 @@ export class Player {
   addScore() {
     if (this.score < this.#maxScore) this.score += this.#oneHitCost;
   }
+
+  reset() {
+    this.score = 0;
+    this.#attackReset();
+  }
 }

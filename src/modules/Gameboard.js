@@ -105,16 +105,25 @@ export class Gameboard extends EventTarget {
     hitCells.add(attackPointSerialized);
 
     if (attackedShip.isSunk()) {
-      const sunkEvent = new CustomEvent("sunk");
-      this.dispatchEvent(sunkEvent);
+      this.dispatchEvent(this.#createEvent("sunk"));
     }
 
     this.map.delete(attackPointSerialized);
+
+    if(this.map.size === 0) {
+      this.dispatchEvent(this.#createEvent("allSunk"));
+    }
 
     return "hit";
   }
 
   isAllSunk() {
     return this.map.size === 0 && this.attacked.hitCells.size !== 0;
+  }
+
+  reset() {
+    this.map = new Map();
+    this.attacked.hitCells = new Set();
+    this.attacked.missedCells = new Set();
   }
 }

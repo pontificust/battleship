@@ -61,6 +61,7 @@ export class Render {
       ? ".main__board-cells.enemy"
       : ".main__board-cells";
     const boardCells = document.querySelector(boardClass);
+    boardCells.textContent = "";
     for (let i = 0; i <= 9; i += 1) {
       for (let j = 0; j <= 9; j += 1) {
         const li = createElement(
