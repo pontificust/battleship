@@ -20,6 +20,26 @@ const IMAGES = {
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
+  reset() {
+    const bars = document.querySelectorAll("meter");
+    const scores = document.querySelectorAll(".main__score span");
+    const log = document.querySelector(".aside__log-events");
+
+    bars.forEach(bar => {
+      bar.value = bar.max;
+      if(bar.closest(".aside__health-ship")) {
+        bar.closest(".aside__health-ship").style.filter = "";
+        bar.previousElementSibling.querySelector("[data-id='health']").textContent = "100%";
+        return;
+      }
+      bar.style.filter = "";
+      bar.previousElementSibling.textContent = "shield integrity 100%";
+    });
+
+    scores.forEach(score => score.textContent = "0");
+
+    log.textContent = "";
+  }
   renderCurrentTarget = (isEnemy, attackedShip) => {
     if(!isEnemy) return;
 

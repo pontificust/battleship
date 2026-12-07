@@ -79,6 +79,7 @@ export class GameController {
         this.computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
         this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
       });
+      this.render.reset();
     };
 
     this.computerAttack = () => {
@@ -102,14 +103,7 @@ export class GameController {
           this.isStart = true;
         }
 
-        if (
-          this.currentPlayer.score === 1700 ||
-          this.computerPlayer.score === 1700
-        ) {
-          this.isOver = true;
-          this.resetGame();
-        }
-
+        
         if (isRandom) {
           this.currentPlayer.attack(null, isRandom);
           this.computerAttack();
@@ -121,7 +115,15 @@ export class GameController {
         ];
         this.currentPlayer.attack([x, y]);
         this.computerAttack();
+        if (
+          this.currentPlayer.score === 1700 ||
+          this.computerPlayer.score === 1700
+        ) {
+          this.isOver = true;
+          this.resetGame();
+        }
       },
     };
+    
   }
 }
