@@ -574,12 +574,14 @@ body {
 .header__turn-wrapper {
   display: flex;
   flex-direction: column;
+  width: 170px;
 }
 
 .header__turn-desc {
   display: flex;
   gap: var(--hud-gap);
   align-items: center;
+  width: 100%;
 }
 
 .header__turn-desc::before {

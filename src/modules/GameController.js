@@ -27,45 +27,38 @@ export class GameController {
     );
     this.currentPlayer = this.realPlayer;
     this.boards = [this.realPlayerBoard, this.computerPlayerBoard];
-    this.renderShip = (e) => {
-      this.render.renderShip(e.detail);
-    };
-    this.renderBoard = (isEnemy) => {
-      this.render.renderBoard(isEnemy);
-    };
-    this.renderAttack = (e, isEnemy, isHit) => {
-      this.render.renderAttack(e.detail, isEnemy, isHit);
-      this.render.renderLog(e.detail, isEnemy, isHit);
-    };
 
     this.boards.forEach((board) => {
       board.addEventListener("placeShip", (e) => {
-        this.renderShip(e);
+        this.render.renderShip(e.detail);
       });
 
       board.addEventListener("fleetIsReady", () => {
         let isEnemy = false;
         if (this.realPlayer.enemyBoard === board) isEnemy = true;
-        this.renderBoard(isEnemy);
+        this.render.renderBoard(isEnemy);
       });
 
       board.addEventListener("allSunk", () => {
         let isEnemy = false;
-        console.log(44334534)
         if (this.realPlayer.enemyBoard === board) isEnemy = true;
-        this.renderBoard(isEnemy);
-      }); 
+        this.render.renderBoard(isEnemy);
+      });
 
       board.addEventListener("hit", (e) => {
         let isEnemy = false;
         if (this.realPlayer.enemyBoard === board) isEnemy = true;
-        this.renderAttack(e, isEnemy, true);
+
+        this.render.renderAttack(e.detail, isEnemy, true);
+        this.render.renderLog(e.detail, isEnemy, true);
+        this.render.renderScore(this.realPlayer, this.computerPlayer);
       });
 
       board.addEventListener("miss", (e) => {
         let isEnemy = false;
         if (this.realPlayer.enemyBoard === board) isEnemy = true;
-        this.renderAttack(e, isEnemy, false);
+        this.render.renderAttack(e.detail, isEnemy, false);
+        this.render.renderLog(e.detail, isEnemy, false);
       });
     });
     SHIPS.forEach(({ name, length }, idx) => {
@@ -91,11 +84,13 @@ export class GameController {
       );
       this.currentPlayer = this.computerPlayer;
       computerBoardElement.classList.add("off");
+      this.render.renderTurn(false);
       setTimeout(() => {
         this.currentPlayer.attack();
         this.currentPlayer = this.realPlayer;
         computerBoardElement.classList.remove("off");
-      }, 30);
+        this.render.renderTurn(true);
+      }, 3000);
     };
 
     this.click = {

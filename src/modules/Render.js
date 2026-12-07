@@ -20,6 +20,22 @@ const IMAGES = {
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
+  renderTurn = (isEnemy) => {
+    const headerTurn = document.querySelector(".header__turn-desc");
+    headerTurn.textContent = isEnemy ? "your turn" : "enemy's turn";
+  };
+
+  renderScore = (realPlayer, computerPlayer) => {
+    const headerScoreContainers = document.querySelectorAll(`.main__score span`);
+    headerScoreContainers.forEach(headerScoreContainer => {
+      if(headerScoreContainer.classList.contains("enemy")) {
+        headerScoreContainer.textContent = computerPlayer.score;
+        return;
+      }
+      headerScoreContainer.textContent = realPlayer.score;
+    });
+  };
+
   renderLog = ({ attackPoint }, isEnemy, isHit) => {
     const combatLog = document.querySelector(".aside__log-events");
     const [x, y] = attackPoint;
