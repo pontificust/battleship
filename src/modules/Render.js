@@ -20,6 +20,16 @@ const IMAGES = {
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
+  renderCurrentTarget = (isEnemy, attackedShip) => {
+    if(!isEnemy) return;
+
+    const targetImg = document.querySelector(".footer__panel-target__img");
+    const targetName = document.querySelector(`[data-id="target"]`);
+
+    targetImg.src = IMAGES[attackedShip.name];
+    targetName.textContent = attackedShip.name;
+  };
+
   renderShipHealth = (isEnemy, attackedShip) => {
     if(isEnemy) return;
 
@@ -79,6 +89,7 @@ export class Render {
       ],
       { className: "aside__log-event" },
     ));
+    li.style.color = !isEnemy ? "red" : "green";
     combatLog.appendChild(li);
   };
 

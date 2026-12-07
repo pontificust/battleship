@@ -54,6 +54,7 @@ export class GameController {
         this.render.renderScore(this.realPlayer, this.computerPlayer);
         this.render.renderFleetHealth(isEnemy);
         this.render.renderShipHealth(isEnemy, e.detail.attackedShip);
+        this.render.renderCurrentTarget(isEnemy, e.detail.attackedShip);
       });
 
       board.addEventListener("miss", (e) => {
