@@ -20,6 +20,32 @@ const IMAGES = {
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
+  renderShipHealth = (isEnemy, attackedShip) => {
+    if(isEnemy) return;
+
+    const shipHealthBar = document.querySelector(`[data-id="${attackedShip.name}"]`);
+    const shipHealthDesc = shipHealthBar.previousElementSibling.querySelector("[data-id='health']");
+    const shipHealthContainer = shipHealthBar.closest(".aside__health-ship");
+
+    shipHealthBar.max = attackedShip.length;
+    shipHealthBar.value = attackedShip.length - attackedShip.hits;
+    const shipHp = Math.floor(+shipHealthBar.value / +shipHealthBar.max * 100);
+    shipHealthDesc.textContent = `${shipHp}%`;
+    shipHealthContainer.style.filter = `hue-rotate(${shipHp - 100}deg)`;
+  };
+
+  renderFleetHealth = (isEnemy) => {
+    if(isEnemy) return;
+
+    const healthBar = document.querySelector(".footer__indicator-bar");
+    const healthBarDesc = document.querySelector(".footer__health-indicator-desc");
+
+    healthBar.value = +healthBar.value - 1;
+    const fleetHp = Math.floor(+healthBar.value / +healthBar.max * 100);
+    healthBarDesc.textContent = `shield integrity ${fleetHp}%`;
+    healthBar.style.filter = `hue-rotate(${fleetHp - 100}deg)`;
+  };
+
   renderTurn = (isEnemy) => {
     const headerTurn = document.querySelector(".header__turn-desc");
     headerTurn.textContent = isEnemy ? "your turn" : "enemy's turn";

@@ -52,6 +52,8 @@ export class GameController {
         this.render.renderAttack(e.detail, isEnemy, true);
         this.render.renderLog(e.detail, isEnemy, true);
         this.render.renderScore(this.realPlayer, this.computerPlayer);
+        this.render.renderFleetHealth(isEnemy);
+        this.render.renderShipHealth(isEnemy, e.detail.attackedShip);
       });
 
       board.addEventListener("miss", (e) => {
@@ -90,7 +92,7 @@ export class GameController {
         this.currentPlayer = this.realPlayer;
         computerBoardElement.classList.remove("off");
         this.render.renderTurn(true);
-      }, 3000);
+      }, 30);
     };
 
     this.click = {
