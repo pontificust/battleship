@@ -1,11 +1,11 @@
 import { Ship } from "./Ship.js";
 
 export const SHIPS = [
-  { name: "lambda-class-shuttle", length: 2 },
+  { name: "imperial-star-destroyer", length: 5 },
+  { name: "victory-class-frigate", length: 4 },
   { name: "tie-defender-squadron", length: 3 },
   { name: "interdictor-cruiser", length: 3 },
-  { name: "victory-class-frigate", length: 4 },
-  { name: "imperial-star-destroyer", length: 5 },
+  { name: "lambda-class-shuttle", length: 2 },
 ];
 
 export class Gameboard extends EventTarget {
@@ -31,17 +31,19 @@ export class Gameboard extends EventTarget {
       [this.#randomNumber(0, 9), this.#randomNumber(0, 9)],
       dirs[this.#randomNumber(0, 3)],
     ];
+    let numberOfTries = 100;
 
     while (
-      !this.#canPlaceShip(...coordToPlace, length) ||
-      this.#isCrossingShip(...coordToPlace, length)
+      (!this.#canPlaceShip(...coordToPlace, length) ||
+      this.#isCrossingShip(...coordToPlace, length)) && numberOfTries > 0
     ) {
       coordToPlace = [
         [this.#randomNumber(0, 9), this.#randomNumber(0, 9)],
         dirs[this.#randomNumber(0, 3)],
       ];
+      numberOfTries -= 1;
     }
-    return coordToPlace;
+    return numberOfTries === 0 ? null : coordToPlace;
   }
 
   #isAdjacentCellOccupied(x, y) {
@@ -102,7 +104,6 @@ export class Gameboard extends EventTarget {
     if (!Array.isArray(dir) || dir.length !== 2)
       throw TypeError("Wrong type! Please correct pair of integers!");
 
-    const [x, y] = firstPoint;
     const [dx, dy] = dir;
 
     if (!Number.isInteger(dx) || !Number.isInteger(dy))
@@ -143,12 +144,17 @@ export class Gameboard extends EventTarget {
   }
 
   randomPlaceFleet() {
-    SHIPS.forEach(({ name, length }) => {
-      const [firstPoint, dir] = this.#randomCoords(length);
+    for(let i = 0; i <= 4; i += 1) {
+      const {name, length} = SHIPS[i];
+      let randomCoords = this.#randomCoords(length);
+      if(!randomCoords) {
+        this.reset();
+        this.randomPlaceFleet();
+        return;
+      }
+      const [firstPoint, dir] = randomCoords;
       this.placeShip(length, firstPoint, dir, name);
-    });
-
-    console.log(this.map.forEach((value, key) => console.log(key, value)));
+    }
   }
 
   receiveAttack(attackPoint) {
@@ -180,8 +186,8 @@ export class Gameboard extends EventTarget {
 
     this.map.delete(attackPointSerialized);
 
-    if (this.map.size === 0) {
-      console.log('sunk')
+    if (this.isAllSunk()) {
+      console.log("sunk")
       this.dispatchEvent(this.#createEvent("allSunk"));
     }
 

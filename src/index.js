@@ -6,12 +6,14 @@ import {
   Render,
 } from "./modules/modules.js";
 
+
 document.addEventListener("DOMContentLoaded", () => {
   const gameController = new GameController(Render, Player, Gameboard);
 
+
+
   document.addEventListener("click", (e) => {
     const element = e.target;
-    console.log(element.closest("button"))
     if (
       !(
         element.classList.contains("main__board-cell") ||
@@ -37,11 +39,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (element.closest("button").getAttribute("data-id") === "start") {
       gameController.click.start();
+      console.log(gameController)
       return;
     }
 
     if (element.closest("button").getAttribute("data-id") === "reset") {
       gameController.click.reset();
+      return;
+    }
+
+    if (element.closest("button").getAttribute("data-id") === "audio") {
+      gameController.click.switchAudio();
     }
   });
 });

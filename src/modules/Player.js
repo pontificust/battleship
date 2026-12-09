@@ -141,5 +141,6 @@ export class Player {
   reset() {
     this.score = 0;
     this.#attackReset();
+    this.isWin = false;
   }
 }

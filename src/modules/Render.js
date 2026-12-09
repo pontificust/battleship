@@ -6,6 +6,9 @@ import victoryImg from "../assets/img/victory-class-frigate.svg";
 import imperialImg from "../assets/img/imperial-star-destroyer.svg";
 import hitImg from "../assets/img/hit.svg";
 import missImg from "../assets/img/miss.svg";
+import muteImg from "../assets/img/mute.svg";
+import unmuteImg from "../assets/img/unmute.svg";
+
 
 const IMAGES = {
   "lambda-class-shuttle": lambdaImg,
@@ -15,11 +18,28 @@ const IMAGES = {
   "imperial-star-destroyer": imperialImg,
   hit: hitImg,
   miss: missImg,
+  mute: muteImg,
+  unmute: unmuteImg
 };
 
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
+
+  renderMute = () => {
+    const muteImg = document.querySelector(".footer__icon.sound");
+    const audioBtn = document.querySelector("[data-id='audio']");
+
+    if(muteImg.getAttribute("data-id") === "mute") {
+      muteImg.src = IMAGES["unmute"];
+      muteImg.setAttribute("data-id", "unmute");
+      audioBtn.classList.remove("mute");
+    } else {
+      muteImg.src = IMAGES["mute"];
+      muteImg.setAttribute("data-id", "mute");
+      audioBtn.classList.add("mute");
+    }
+  };
 
   renderWin = (isEnemy) => {
     const turnDesc = document.querySelector(".header__turn-desc");
@@ -39,10 +59,10 @@ export class Render {
     const enemyBoard = document.querySelector(".main__board-cells.enemy.off");
 
     resetBtn.setAttribute("data-id", "reset");
-    resetBtn.textContent = "reset";
+    resetBtn.querySelector("span").textContent = "reset";
 
     autoBtn.setAttribute("data-id", "auto");
-    autoBtn.textContent = "auto fire";
+    autoBtn.querySelector("span").textContent = "auto fire";
 
     enemyBoard.classList.remove("off");
   };
@@ -63,10 +83,10 @@ export class Render {
 
 
     resetBtn.setAttribute("data-id", "randomize");
-    resetBtn.textContent = "randomize";
+    resetBtn.querySelector("span").textContent = "randomize";
 
     autoBtn.setAttribute("data-id", "start");
-    autoBtn.textContent = "start";
+    autoBtn.querySelector("span").textContent = "start";
 
     enemyBoard.classList.add("off");
     autoBtn.classList.remove("off");

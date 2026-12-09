@@ -574,7 +574,7 @@ body {
 .header__turn-wrapper {
   display: flex;
   flex-direction: column;
-  width: 170px;
+  width: 300px;
 }
 
 .header__turn-desc {
@@ -728,9 +728,6 @@ body {
   background-color: wheat;
 }
 
-.off {
-  pointer-events: none;
-}
 /* main styles end */
 
 /* aside styles start */
@@ -1147,4 +1144,12 @@ body {
 
 .lose {
   color: red;
+}
+
+.mute {
+  color: gray;
+}
+
+.off {
+  pointer-events: none;
 }

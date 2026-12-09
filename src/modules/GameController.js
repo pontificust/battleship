@@ -1,7 +1,34 @@
+import laserSound from "../assets/audio/laserLarge_000.ogg";
+import metalSound from "../assets/audio/impactMetal_004.ogg";
+import theme from "../assets/audio/theme.mp3";
+import win from "../assets/audio/win.mp3";
+import defeat from "../assets/audio/defeat.mp3";
+import start from "../assets/audio/start.mp3";
+import sunk from "../assets/audio/sunk.mp3";
+import enemySunk from "../assets/audio/enemy-sunk.mp3";
+
 export class GameController {
   constructor(Render, Player, Gameboard) {
     this.isOver = false;
-    this.isStart = false;
+    this.sounds = {
+      laser: new Audio(laserSound),
+      theme: new Audio(theme),
+      btn: new Audio(metalSound),
+      win: new Audio(win),
+      defeat: new Audio(defeat),
+      start: new Audio(start),
+      sunk: new Audio(sunk),
+      enemySunk: new Audio(enemySunk)
+    };
+    this.sounds.laser.volume = 0.85;
+    this.sounds.win.volume = 0.85;
+    this.sounds.defeat.volume = 0.85;
+    this.sounds.start.volume = 0.85;
+    this.sounds.sunk.volume = 0.85;
+    this.sounds.enemySunk.volume = 0.85;
+    this.sounds.theme.volume = 0.25;
+    this.sounds.btn.volume = 0.4;
+    this.currentSounds = [];
     this.render = new Render();
     this.realPlayerBoard = new Gameboard();
     this.computerPlayerBoard = new Gameboard();
@@ -34,10 +61,13 @@ export class GameController {
       });
 
       board.addEventListener("allSunk", () => {
+        this.isOver = true;
         if (this.realPlayer.enemyBoard === board) {
-          this.realPlayer.isWin = true;
+          this.playSfx(this.sounds.win);
+          this.render.renderWin(true);
         } else {
-          this.computerPlayer.isWin = true;
+          this.playSfx(this.sounds.defeat);
+          this.render.renderWin(false);
         }
       });
 
@@ -59,22 +89,32 @@ export class GameController {
         this.render.renderAttack(e.detail, isEnemy, false);
         this.render.renderLog(e.detail, isEnemy, false);
       });
+
+      board.addEventListener("sunk", () => {
+        if(this.realPlayer.enemyBoard === board) {
+          this.playSfx(this.sounds.enemySunk);
+          return;
+        }
+        this.playSfx(this.sounds.sunk);
+      });
     });
     this.realPlayerBoard.randomPlaceFleet();
     this.computerPlayerBoard.randomPlaceFleet();
     this.players = [this.realPlayer, this.computerPlayer];
 
     this.resetGame = () => {
+      this.isOver = false;
       this.players.forEach((player) => player.reset());
       this.boards.forEach((board) => {
         board.reset();
+        board.randomPlaceFleet();
       });
-      this.realPlayerBoard.randomPlaceFleet();
-      this.computerPlayerBoard.randomPlaceFleet();
-      this.render.reset();
+      this.render.renderReset();
     };
 
     this.computerAttack = () => {
+      if(this.isOver) return;
+
       const computerBoardElement = document.querySelector(
         ".main__board-cells.enemy",
       );
@@ -94,19 +134,13 @@ export class GameController {
         resetBtn.classList.remove("off");
 
         this.render.renderTurn(true);
+        this.playSfx(this.sounds.laser);
       }, 0);
     };
 
     this.click = {
       attack: (e, isRandom) => {
-        if (this.realPlayer.isWin || this.computerPlayer.isWin) {
-          if(this.realPlayer.isWin) {
-            this.render.renderWin(true);
-          } else {
-            this.render.renderWin(false);
-          }
-          return;
-        }
+        this.playSfx(this.sounds.laser);
 
         if (isRandom) {
           this.currentPlayer.attack(null, isRandom);
@@ -121,17 +155,39 @@ export class GameController {
         this.computerAttack();
       },
       randomize: () => {
+        this.playSfx(this.sounds.btn);
         this.boards.forEach((board) => {
           board.reset();
           board.randomPlaceFleet();
         });
       },
       start: () => {
+        this.playSfx(this.sounds.start);
+        this.playSfx(this.sounds.theme);
+        this.playSfx(this.sounds.btn);
         this.render.renderStart();
       },
       reset: () => {
-        this.render.renderReset();
+        this.resetGame();
+        this.playSfx(this.sounds.btn);
+      },
+      switchAudio: () => {
+        this.playSfx(this.sounds.btn);
+        Object.values(this.sounds).forEach((sound) => {
+          sound.muted = sound.muted ? false : true;
+        });
+        Object.values(this.currentSounds).forEach((sound) => {
+          sound.muted = sound.muted ? false : true;
+        });
+        this.render.renderMute();
       },
     };
+  }
+  playSfx(sound) {
+    if (sound.muted || (!sound.paused && !sound.ended && sound.readyState > 2)) return;
+    const clone = sound.cloneNode();
+    clone.volume = sound.volume;
+    clone.play();
+    this.currentSounds.push(clone);
   }
 }
