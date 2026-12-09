@@ -149,14 +149,18 @@ export class Render {
     }
   };
 
-  renderShip = ({ shipLength, firstPoint, dir, shipName }) => {
+  renderShip = ({ shipLength, firstPoint, dir, shipName }, isEnemy) => {
+    if(isEnemy) return;
+    
     const boardShips = document.querySelector(".main__board-ships");
-    const [, dy] = dir;
+    const [dx, dy] = dir;
     const [x, y] = firstPoint;
     const isVertical = Math.abs(dy) > 0;
+    const xCoord = dx < 0 ? x + 1 - (shipLength - 1) : x + 1;
+    const yCoord = dy < 0 ? y + 1 - (shipLength - 1) : y + 1;
     const style = [
-      { name: "x-coord", value: x + 1 },
-      { name: "y-coord", value: y + 1 },
+      { name: "x-coord", value: xCoord },
+      { name: "y-coord", value: yCoord },
       { name: `${isVertical ? "y" : "x"}-length`, value: shipLength },
     ];
     const li = new Element(

@@ -34,9 +34,10 @@ describe("Gameboard", () => {
   describe("receiveAttack(attackPoint)", () => {
     beforeEach(() => {
       const lengths = [2, 3, 3, 4, 5];
+      const startXs = [0, 3, 5, 7, 9];
 
       lengths.forEach((length, idx) => {
-        board.placeShip(length, [0 + idx, 0], [0, 1]);
+        board.placeShip(length, [startXs[idx], 0], [0, 1]);
       });
     });
 
@@ -68,7 +69,7 @@ describe("Gameboard", () => {
       ).toEqual("[3,1]");
     });
 
-        test("if hit leads to ship's sunk, board produces a sunk event", () => {
+    test("if hit leads to ship's sunk, board produces a sunk event", () => {
       const shipCoords = [
         [0, 0],
         [0, 1],
@@ -76,8 +77,8 @@ describe("Gameboard", () => {
       ];
       const sunkSpy = jest.fn();
 
-      board.addEventListener('sunk', sunkSpy);
-      shipCoords.forEach(coord => board.receiveAttack(coord));
+      board.addEventListener("sunk", sunkSpy);
+      shipCoords.forEach((coord) => board.receiveAttack(coord));
       expect(sunkSpy).toHaveBeenCalledTimes(1);
     });
 
@@ -160,17 +161,17 @@ describe("Gameboard", () => {
       const lengths = [2, 3, 3, 4, 5];
 
       lengths.forEach((length, idx) => {
-        board.placeShip(length, [1 + idx, 1], [0, 1]);
+        board.placeShip(length, [idx * 2, 1], [0, 1]);
       });
 
-      for (let i = 1; i <= 5; i += 1) {
-        let x = i;
+      for (let i = 0; i < lengths.length; i += 1) {
+        const x = i * 2;
         const y = 1;
-        let j = lengths[i - 1];
+        let j = lengths[i];
         while (j--) {
           expect(board.map.has(JSON.stringify([x, y + j]))).toEqual(true);
           expect(board.map.get(JSON.stringify([x, y + j])).length).toEqual(
-            lengths[i - 1],
+            lengths[i],
           );
         }
       }
@@ -310,6 +311,83 @@ describe("Gameboard", () => {
       invalidDirs.forEach((dir) => {
         expect(() => board.placeShip(2, [4, 4], dir)).toThrow(RangeError);
       });
+    });
+  });
+  describe("randomPlaceFleet()", () => {
+    test("places all 5 ships (17 cells, no overlaps) within 0..9 across 50 runs", () => {
+      for (let i = 0; i < 50; i += 1) {
+        const testBoard = new Gameboard();
+
+        expect(() => testBoard.randomPlaceFleet()).not.toThrow();
+        expect(testBoard.map.size).toEqual(17);
+
+        const ships = [...new Set(testBoard.map.values())];
+        expect(ships).toHaveLength(5);
+        expect(ships.map((ship) => ship.length).sort((a, b) => a - b)).toEqual([
+          2, 3, 3, 4, 5,
+        ]);
+
+        for (const key of testBoard.map.keys()) {
+          const [x, y] = JSON.parse(key);
+          expect(x).toBeGreaterThanOrEqual(0);
+          expect(x).toBeLessThanOrEqual(9);
+          expect(y).toBeGreaterThanOrEqual(0);
+          expect(y).toBeLessThanOrEqual(9);
+        }
+      }
+    });
+
+    test("places each ship in a straight continuous line", () => {
+      board.randomPlaceFleet();
+
+      const shipCoordsMap = new Map();
+      for (const [key, ship] of board.map.entries()) {
+        if (!shipCoordsMap.has(ship)) shipCoordsMap.set(ship, []);
+        shipCoordsMap.get(ship).push(JSON.parse(key));
+      }
+
+      shipCoordsMap.forEach((coords, ship) => {
+        expect(coords).toHaveLength(ship.length);
+
+        const xs = coords.map(([x]) => x).sort((a, b) => a - b);
+        const ys = coords.map(([, y]) => y).sort((a, b) => a - b);
+
+        const isVertical = new Set(xs).size === 1;
+        const isHorizontal = new Set(ys).size === 1;
+
+        expect(isVertical || isHorizontal).toEqual(true);
+
+        const line = isVertical ? ys : xs;
+        for (let i = 1; i < line.length; i += 1) {
+          expect(line[i] - line[i - 1]).toEqual(1);
+        }
+      });
+    });
+
+    test("fires 5 'placeShip' events and 1 'fleetIsReady' event", () => {
+      const placeSpy = jest.fn();
+      const readySpy = jest.fn();
+
+      board.addEventListener("placeShip", placeSpy);
+      board.addEventListener("fleetIsReady", readySpy);
+
+      board.randomPlaceFleet();
+
+      expect(placeSpy).toHaveBeenCalledTimes(5);
+      expect(readySpy).toHaveBeenCalledTimes(1);
+    });
+
+    test("generates different layouts across calls", () => {
+      const layouts = new Set();
+
+      for (let i = 0; i < 5; i += 1) {
+        const testBoard = new Gameboard();
+        testBoard.randomPlaceFleet();
+        const signature = [...testBoard.map.keys()].sort().join("|");
+        layouts.add(signature);
+      }
+
+      expect(layouts.size).toBeGreaterThan(1);
     });
   });
 });

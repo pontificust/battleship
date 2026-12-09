@@ -1,10 +1,4 @@
-const SHIPS = [
-  { name: "lambda-class-shuttle", length: 2 },
-  { name: "tie-defender-squadron", length: 3 },
-  { name: "interdictor-cruiser", length: 3 },
-  { name: "victory-class-frigate", length: 4 },
-  { name: "imperial-star-destroyer", length: 5 },
-];
+import { SHIPS } from "../data/ships-names.js";
 
 export class GameController {
   constructor(Render, Player, Gameboard) {
@@ -30,7 +24,9 @@ export class GameController {
 
     this.boards.forEach((board) => {
       board.addEventListener("placeShip", (e) => {
-        this.render.renderShip(e.detail);
+        let isEnemy = false;
+        if (this.realPlayer.enemyBoard === board) isEnemy = true;
+        this.render.renderShip(e.detail, isEnemy);
       });
 
       board.addEventListener("fleetIsReady", () => {
@@ -64,10 +60,12 @@ export class GameController {
         this.render.renderLog(e.detail, isEnemy, false);
       });
     });
-    SHIPS.forEach(({ name, length }, idx) => {
-      this.computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
-      this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
-    });
+    // SHIPS.forEach(({ name, length }, idx) => {
+    //   this.computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
+    //   this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
+    // });
+    this.realPlayerBoard.randomPlaceFleet();
+    this.computerPlayerBoard.randomPlaceFleet();
     this.players = [this.realPlayer, this.computerPlayer];
 
     this.resetGame = () => {
@@ -115,13 +113,12 @@ export class GameController {
         ];
         this.currentPlayer.attack([x, y]);
         this.computerAttack();
-        if (
-          this.currentPlayer.score === 1700 ||
-          this.computerPlayer.score === 1700
-        ) {
-          this.isOver = true;
-          this.resetGame();
-        }
+        // if (
+        //   this.currentPlayer.score === 1700 ||
+        //   this.computerPlayer.score === 1700
+        // ) {
+          
+        // }
       },
     };
     

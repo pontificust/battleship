@@ -1,4 +1,5 @@
 import { Ship } from "./Ship.js";
+import { SHIPS } from "../data/ships-names.js";
 
 export class Gameboard extends EventTarget {
   constructor() {
@@ -6,6 +7,68 @@ export class Gameboard extends EventTarget {
     this.size = 9;
     this.map = new Map();
     this.attacked = { hitCells: new Set(), missedCells: new Set() };
+  }
+
+  #randomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  #randomCoords(length) {
+    const dirs = [
+      [0, 1],
+      [0, -1],
+      [1, 0],
+      [-1, 0],
+    ];
+    let coordToPlace = [
+      [this.#randomNumber(0, 9), this.#randomNumber(0, 9)],
+      dirs[this.#randomNumber(0, 3)],
+    ];
+
+    while (
+      !this.#canPlaceShip(...coordToPlace, length) ||
+      this.#isCrossingShip(...coordToPlace, length)
+    ) {
+      coordToPlace = [
+        [this.#randomNumber(0, 9), this.#randomNumber(0, 9)],
+        dirs[this.#randomNumber(0, 3)],
+      ];
+    }
+    return coordToPlace;
+  }
+
+  #isAdjacentCellOccupied(x, y) {
+    const adjacentCoords = [
+      JSON.stringify([x, y + 1]),
+      JSON.stringify([x, y - 1]),
+      JSON.stringify([x + 1, y]),
+      JSON.stringify([x - 1, y]),
+      JSON.stringify([x + 1, y + 1]),
+      JSON.stringify([x - 1, y - 1]),
+      JSON.stringify([x + 1, y - 1]),
+      JSON.stringify([x - 1, y + 1]),
+    ];
+    return adjacentCoords.some((coord) => this.map.has(coord));
+  }
+
+  #isCrossingShip([x, y], [dx, dy], shipLength) {
+    for (let i = 0; i < shipLength; i += 1) {
+      if (
+        this.map.has(JSON.stringify([x + dx * i, y + dy * i])) ||
+        this.#isAdjacentCellOccupied(x + dx * i, y + dy * i)
+      )
+        return true;
+    }
+    return false;
+  }
+
+  #canPlaceShip([x, y], [dx, dy], shipLength) {
+    return (
+      x + dx * (shipLength - 1) >= 0 &&
+      x + dx * (shipLength - 1) <= this.size &&
+      y + dy * (shipLength - 1) >= 0 &&
+      y + dy * (shipLength - 1) <= this.size
+    );
   }
 
   #createEvent(name, details) {
@@ -38,12 +101,7 @@ export class Gameboard extends EventTarget {
     if (!Number.isInteger(dx) || !Number.isInteger(dy))
       throw TypeError("Wrong type! Please correct pair of integers!");
 
-    if (
-      x + dx * (shipLength - 1) < 0 ||
-      x + dx * (shipLength - 1) > this.size ||
-      y + dy * (shipLength - 1) < 0 ||
-      y + dy * (shipLength - 1) > this.size
-    )
+    if (!this.#canPlaceShip(firstPoint, dir, shipLength))
       throw RangeError("The coordinates must be in range between 0 and 9!");
 
     if (Math.abs(dx) + Math.abs(dy) !== 1)
@@ -51,10 +109,8 @@ export class Gameboard extends EventTarget {
         "The step of the dir vector must 1 in one of four directions!",
       );
 
-    for (let i = 0; i < shipLength; i += 1) {
-      if (this.map.has(JSON.stringify([x + dx * i, y + dy * i])))
-        throw Error("The cell has already been visited!");
-    }
+    if (this.#isCrossingShip(firstPoint, dir, shipLength))
+      throw Error("The cell has already been visited!");
   }
 
   placeShip(shipLength, firstPoint, dir, shipName) {
@@ -74,11 +130,18 @@ export class Gameboard extends EventTarget {
       this.#createEvent("placeShip", { shipLength, firstPoint, dir, shipName }),
     );
 
-    if(this.map.size === 17) {
-      this.dispatchEvent(
-      this.#createEvent("fleetIsReady", { }),
-    );
+    if (this.map.size === 17) {
+      this.dispatchEvent(this.#createEvent("fleetIsReady", {}));
     }
+  }
+
+  randomPlaceFleet() {
+    SHIPS.forEach(({ name, length }) => {
+      const [firstPoint, dir] = this.#randomCoords(length);
+      this.placeShip(length, firstPoint, dir, name);
+    });
+
+    console.log(this.map.forEach((value, key) => console.log(key, value)));
   }
 
   receiveAttack(attackPoint) {
@@ -110,7 +173,7 @@ export class Gameboard extends EventTarget {
 
     this.map.delete(attackPointSerialized);
 
-    if(this.map.size === 0) {
+    if (this.map.size === 0) {
       this.dispatchEvent(this.#createEvent("allSunk"));
     }
 
