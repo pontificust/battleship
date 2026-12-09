@@ -9,7 +9,6 @@ import missImg from "../assets/img/miss.svg";
 import muteImg from "../assets/img/mute.svg";
 import unmuteImg from "../assets/img/unmute.svg";
 
-
 const IMAGES = {
   "lambda-class-shuttle": lambdaImg,
   "tie-defender-squadron": tieImg,
@@ -19,18 +18,17 @@ const IMAGES = {
   hit: hitImg,
   miss: missImg,
   mute: muteImg,
-  unmute: unmuteImg
+  unmute: unmuteImg,
 };
 
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
-
   renderMute = () => {
     const muteImg = document.querySelector(".footer__icon.sound");
     const audioBtn = document.querySelector("[data-id='audio']");
 
-    if(muteImg.getAttribute("data-id") === "mute") {
+    if (muteImg.getAttribute("data-id") === "mute") {
       muteImg.src = IMAGES["unmute"];
       muteImg.setAttribute("data-id", "unmute");
       audioBtn.classList.remove("mute");
@@ -45,7 +43,6 @@ export class Render {
     const turnDesc = document.querySelector(".header__turn-desc");
     const autoBtn = document.querySelector("[data-id='auto']");
     const enemyBoard = document.querySelector(".main__board-cells.enemy");
-
 
     turnDesc.textContent = isEnemy ? "you win" : "you lose";
     turnDesc.classList.add(`${isEnemy ? "win" : "lose"}`);
@@ -81,7 +78,6 @@ export class Render {
     turnDesc.classList.remove("win");
     turnDesc.classList.remove("lose");
 
-
     resetBtn.setAttribute("data-id", "randomize");
     resetBtn.querySelector("span").textContent = "randomize";
 
@@ -90,7 +86,7 @@ export class Render {
 
     enemyBoard.classList.add("off");
     autoBtn.classList.remove("off");
-    cells.forEach(cell => cell.textContent = "");
+    cells.forEach((cell) => (cell.textContent = ""));
 
     bars.forEach((bar) => {
       bar.value = bar.max;

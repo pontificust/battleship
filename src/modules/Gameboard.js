@@ -35,7 +35,8 @@ export class Gameboard extends EventTarget {
 
     while (
       (!this.#canPlaceShip(...coordToPlace, length) ||
-      this.#isCrossingShip(...coordToPlace, length)) && numberOfTries > 0
+        this.#isCrossingShip(...coordToPlace, length)) &&
+      numberOfTries > 0
     ) {
       coordToPlace = [
         [this.#randomNumber(0, 9), this.#randomNumber(0, 9)],
@@ -144,10 +145,10 @@ export class Gameboard extends EventTarget {
   }
 
   randomPlaceFleet() {
-    for(let i = 0; i <= 4; i += 1) {
-      const {name, length} = SHIPS[i];
+    for (let i = 0; i <= 4; i += 1) {
+      const { name, length } = SHIPS[i];
       let randomCoords = this.#randomCoords(length);
-      if(!randomCoords) {
+      if (!randomCoords) {
         this.reset();
         this.randomPlaceFleet();
         return;
@@ -187,7 +188,7 @@ export class Gameboard extends EventTarget {
     this.map.delete(attackPointSerialized);
 
     if (this.isAllSunk()) {
-      console.log("sunk")
+      console.log("sunk");
       this.dispatchEvent(this.#createEvent("allSunk"));
     }
 

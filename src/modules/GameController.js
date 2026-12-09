@@ -18,7 +18,7 @@ export class GameController {
       defeat: new Audio(defeat),
       start: new Audio(start),
       sunk: new Audio(sunk),
-      enemySunk: new Audio(enemySunk)
+      enemySunk: new Audio(enemySunk),
     };
     this.sounds.laser.volume = 0.85;
     this.sounds.win.volume = 0.85;
@@ -91,7 +91,7 @@ export class GameController {
       });
 
       board.addEventListener("sunk", () => {
-        if(this.realPlayer.enemyBoard === board) {
+        if (this.realPlayer.enemyBoard === board) {
           this.playSfx(this.sounds.enemySunk);
           return;
         }
@@ -113,7 +113,7 @@ export class GameController {
     };
 
     this.computerAttack = () => {
-      if(this.isOver) return;
+      if (this.isOver) return;
 
       const computerBoardElement = document.querySelector(
         ".main__board-cells.enemy",
@@ -135,7 +135,7 @@ export class GameController {
 
         this.render.renderTurn(true);
         this.playSfx(this.sounds.laser);
-      }, 0);
+      }, 1000);
     };
 
     this.click = {
@@ -184,7 +184,8 @@ export class GameController {
     };
   }
   playSfx(sound) {
-    if (sound.muted || (!sound.paused && !sound.ended && sound.readyState > 2)) return;
+    if (sound.muted || (!sound.paused && !sound.ended && sound.readyState > 2))
+      return;
     const clone = sound.cloneNode();
     clone.volume = sound.volume;
     clone.play();

@@ -6,11 +6,8 @@ import {
   Render,
 } from "./modules/modules.js";
 
-
 document.addEventListener("DOMContentLoaded", () => {
   const gameController = new GameController(Render, Player, Gameboard);
-
-
 
   document.addEventListener("click", (e) => {
     const element = e.target;
@@ -39,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (element.closest("button").getAttribute("data-id") === "start") {
       gameController.click.start();
-      console.log(gameController)
+      console.log(gameController);
       return;
     }
 

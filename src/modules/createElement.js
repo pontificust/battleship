@@ -9,8 +9,10 @@ export const createElement = ({ tag, content, attributes }) => {
     element.classList.add(...attributes.className.split(" "));
   }
 
-  if(attributes && attributes.style) {
-    attributes.style.forEach(({name, value}) => element.style.setProperty(`--${name}`, value));
+  if (attributes && attributes.style) {
+    attributes.style.forEach(({ name, value }) =>
+      element.style.setProperty(`--${name}`, value),
+    );
   }
 
   if (content) {
