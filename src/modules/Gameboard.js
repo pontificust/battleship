@@ -1,5 +1,12 @@
 import { Ship } from "./Ship.js";
-import { SHIPS } from "../data/ships-names.js";
+
+export const SHIPS = [
+  { name: "lambda-class-shuttle", length: 2 },
+  { name: "tie-defender-squadron", length: 3 },
+  { name: "interdictor-cruiser", length: 3 },
+  { name: "victory-class-frigate", length: 4 },
+  { name: "imperial-star-destroyer", length: 5 },
+];
 
 export class Gameboard extends EventTarget {
   constructor() {

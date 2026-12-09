@@ -1,5 +1,3 @@
-import { SHIPS } from "../data/ships-names.js";
-
 export class GameController {
   constructor(Render, Player, Gameboard) {
     this.isOver = false;
@@ -79,15 +77,20 @@ export class GameController {
         ".main__board-cells.enemy",
       );
       const autoBtn = document.querySelector("[data-id='auto']");
+      const resetBtn = document.querySelector("[data-id='reset']");
+
       this.currentPlayer = this.computerPlayer;
       computerBoardElement.classList.add("off");
       autoBtn.classList.add("off");
+      resetBtn.classList.add("off");
       this.render.renderTurn(false);
       setTimeout(() => {
         this.currentPlayer.attack();
         this.currentPlayer = this.realPlayer;
         computerBoardElement.classList.remove("off");
         autoBtn.classList.remove("off");
+        resetBtn.classList.remove("off");
+
         this.render.renderTurn(true);
       }, 3000);
     };
@@ -118,6 +121,9 @@ export class GameController {
       },
       start: () => {
         this.render.renderStart();
+      }, 
+      reset: () => {
+        this.render.renderReset();
       }
     };
   }

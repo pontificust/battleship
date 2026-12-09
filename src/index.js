@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("click", (e) => {
     const element = e.target;
+    console.log(element.closest("button"))
     if (
       !(
         element.classList.contains("main__board-cell") ||
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
       )
     )
       return;
+
     if (element.classList.contains("main__board-cell")) {
       gameController.click.attack(e, false);
       return;
@@ -25,14 +27,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (element.closest("button").getAttribute("data-id") === "auto") {
       gameController.click.attack(e, true);
+      return;
     }
 
     if (element.closest("button").getAttribute("data-id") === "randomize") {
       gameController.click.randomize();
+      return;
     }
 
     if (element.closest("button").getAttribute("data-id") === "start") {
       gameController.click.start();
+      return;
+    }
+
+    if (element.closest("button").getAttribute("data-id") === "reset") {
+      gameController.click.reset();
     }
   });
 });
