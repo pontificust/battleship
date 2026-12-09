@@ -34,9 +34,11 @@ export class GameController {
       });
 
       board.addEventListener("allSunk", () => {
-        let isEnemy = false;
-        if (this.realPlayer.enemyBoard === board) isEnemy = true;
-        this.render.renderBoard(isEnemy);
+        if (this.realPlayer.enemyBoard === board) {
+          this.realPlayer.isWin = true;
+        } else {
+          this.computerPlayer.isWin = true;
+        }
       });
 
       board.addEventListener("hit", (e) => {
@@ -92,13 +94,18 @@ export class GameController {
         resetBtn.classList.remove("off");
 
         this.render.renderTurn(true);
-      }, 3000);
+      }, 0);
     };
 
     this.click = {
       attack: (e, isRandom) => {
-        if (!this.isStart) {
-          this.isStart = true;
+        if (this.realPlayer.isWin || this.computerPlayer.isWin) {
+          if(this.realPlayer.isWin) {
+            this.render.renderWin(true);
+          } else {
+            this.render.renderWin(false);
+          }
+          return;
         }
 
         if (isRandom) {
@@ -114,17 +121,17 @@ export class GameController {
         this.computerAttack();
       },
       randomize: () => {
-        this.boards.forEach(board => {
+        this.boards.forEach((board) => {
           board.reset();
           board.randomPlaceFleet();
         });
       },
       start: () => {
         this.render.renderStart();
-      }, 
+      },
       reset: () => {
         this.render.renderReset();
-      }
+      },
     };
   }
 }

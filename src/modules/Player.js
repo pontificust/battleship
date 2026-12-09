@@ -12,6 +12,7 @@ export class Player {
     this.attackStack = [];
     this.firstHit = null;
     this.rightAttackDir = null;
+    this.isWin = false;
   }
 
   #checkCoord([x, y]) {

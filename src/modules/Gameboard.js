@@ -181,6 +181,7 @@ export class Gameboard extends EventTarget {
     this.map.delete(attackPointSerialized);
 
     if (this.map.size === 0) {
+      console.log('sunk')
       this.dispatchEvent(this.#createEvent("allSunk"));
     }
 

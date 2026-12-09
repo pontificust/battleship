@@ -20,6 +20,19 @@ const IMAGES = {
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
+
+  renderWin = (isEnemy) => {
+    const turnDesc = document.querySelector(".header__turn-desc");
+    const autoBtn = document.querySelector("[data-id='auto']");
+    const enemyBoard = document.querySelector(".main__board-cells.enemy");
+
+
+    turnDesc.textContent = isEnemy ? "you win" : "you lose";
+    turnDesc.classList.add(`${isEnemy ? "win" : "lose"}`);
+    enemyBoard.classList.add("off");
+    autoBtn.classList.add("off");
+  };
+
   renderStart = () => {
     const resetBtn = document.querySelector("[data-id='randomize']");
     const autoBtn = document.querySelector("[data-id='start']");
@@ -42,6 +55,12 @@ export class Render {
     const autoBtn = document.querySelector("[data-id='auto']");
     const enemyBoard = document.querySelector(".main__board-cells.enemy");
     const cells = document.querySelectorAll(".main__board-cell");
+    const turnDesc = document.querySelector(".header__turn-desc");
+
+    turnDesc.textContent = "your turn";
+    turnDesc.classList.remove("win");
+    turnDesc.classList.remove("lose");
+
 
     resetBtn.setAttribute("data-id", "randomize");
     resetBtn.textContent = "randomize";
@@ -50,6 +69,7 @@ export class Render {
     autoBtn.textContent = "start";
 
     enemyBoard.classList.add("off");
+    autoBtn.classList.remove("off");
     cells.forEach(cell => cell.textContent = "");
 
     bars.forEach((bar) => {
