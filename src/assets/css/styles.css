@@ -703,7 +703,6 @@ body {
 .main__board-cell {
   border: 1px solid var(--primary-cyan-color);
   background-color: rgba(56, 198, 255, 0.1);
-  pointer-events: none;
 }
 
 .main__board-cell.enemy {
@@ -1104,18 +1103,13 @@ body {
     justify-content: center;
   }
 
-  .footer__controls {
-    display: flex;
-  }
-
-  .footer__control {
-    display: flex;
-    align-items: center;
+  .footer__controls::before,
+  .footer__controls::after {
+    content: none;
   }
 }
 
 @media (max-width: 400px) {
-
   .header {
     padding: 0;
   }
@@ -1130,8 +1124,7 @@ body {
   .footer__control:nth-child(3) {
     border-left: 1px solid var(--gradient-color);
   }
-  .footer__controls::before,
-  .footer__controls::after,
+
   .footer__control-btn::before,
   .footer__control-btn::after {
     content: none;

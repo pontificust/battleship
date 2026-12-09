@@ -20,6 +20,21 @@ const IMAGES = {
 const COORDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export class Render {
+
+  renderStart = () => {
+    const resetBtn = document.querySelector("[data-id='randomize']");
+    const autoBtn = document.querySelector("[data-id='start']");
+    const enemyBoard = document.querySelector(".main__board-cells.enemy.off");
+
+    resetBtn.setAttribute("data-id", "reset");
+    resetBtn.textContent = "reset";
+
+    autoBtn.setAttribute("data-id", "auto");
+    autoBtn.textContent = "auto fire";
+
+    enemyBoard.classList.remove("off");
+  };
+
   reset() {
     const bars = document.querySelectorAll("meter");
     const scores = document.querySelectorAll(".main__score span");

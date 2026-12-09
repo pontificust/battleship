@@ -12,8 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (e) => {
     const element = e.target;
     if (
-      !(element.classList.contains("main__board-cell") ||
-      element.closest("button"))
+      !(
+        element.classList.contains("main__board-cell") ||
+        element.closest("button")
+      )
     )
       return;
     if (element.classList.contains("main__board-cell")) {
@@ -25,8 +27,12 @@ document.addEventListener("DOMContentLoaded", () => {
       gameController.click.attack(e, true);
     }
 
-    if(element.closest("button").getAttribute("data-id") === "randomize") {
+    if (element.closest("button").getAttribute("data-id") === "randomize") {
       gameController.click.randomize();
+    }
+
+    if (element.closest("button").getAttribute("data-id") === "start") {
+      gameController.click.start();
     }
   });
 });

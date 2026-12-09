@@ -78,15 +78,18 @@ export class GameController {
       const computerBoardElement = document.querySelector(
         ".main__board-cells.enemy",
       );
+      const autoBtn = document.querySelector("[data-id='auto']");
       this.currentPlayer = this.computerPlayer;
       computerBoardElement.classList.add("off");
+      autoBtn.classList.add("off");
       this.render.renderTurn(false);
       setTimeout(() => {
         this.currentPlayer.attack();
         this.currentPlayer = this.realPlayer;
         computerBoardElement.classList.remove("off");
+        autoBtn.classList.remove("off");
         this.render.renderTurn(true);
-      }, 30);
+      }, 3000);
     };
 
     this.click = {
@@ -113,6 +116,9 @@ export class GameController {
           board.randomPlaceFleet();
         });
       },
+      start: () => {
+        this.render.renderStart();
+      }
     };
   }
 }
