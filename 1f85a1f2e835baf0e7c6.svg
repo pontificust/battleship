@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="vic-mini-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a2e663" />
+      <stop offset="100%" stop-color="#5ca82c" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#vic-mini-grad)"
+        d="M12 2L16.2 13L20.5 14.8V18.2L16.4 17.6L15.4 21.2H13.5L13 20.2H11L10.5 21.2H8.6L7.6 17.6L3.5 18.2V14.8L7.8 13Z" />
+  <path fill="#c8f59b" opacity="0.38" d="M12 4.8L14.5 14.5L12 16.5L9.5 14.5Z" />
+  <rect x="9.5" y="16.8" width="5" height="2" rx="0.6" fill="#d8ffb5" opacity="0.8" />
+</svg>

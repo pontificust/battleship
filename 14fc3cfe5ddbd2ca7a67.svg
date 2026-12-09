@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="tie-mini-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a2e663" />
+      <stop offset="100%" stop-color="#5ca82c" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#tie-mini-grad)">
+    <path d="M4.5 5.2L6.8 4.2V19.8L4.5 18.8Z" />
+    <path d="M19.5 5.2L17.2 4.2V19.8L19.5 18.8Z" />
+    <rect x="6.5" y="10.8" width="11" height="2.4" rx="0.6" />
+    <circle cx="12" cy="12" r="3.5" />
+  </g>
+  <circle cx="12" cy="12" r="1.45" fill="#101c11" />
+</svg>

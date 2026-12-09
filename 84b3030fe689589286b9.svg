@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100" fill="none">
+  <defs>
+    <linearGradient id="tie-fill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f6ba8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.16" />
+    </linearGradient>
+    <filter id="tie-glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="1.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#tie-glow)" stroke="#52d1ff" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Связующая линия звена -->
+    <path stroke-dasharray="3 3" stroke-width="1" opacity="0.45" d="M84 50H116 M182 50H214" />
+
+    <!-- Истребитель 1 (клетка 1) -->
+    <g transform="translate(52,50) scale(0.92)">
+      <path fill="url(#tie-fill)" stroke-width="1.6" d="M-30 -24L-10 -34L28 -22L12 -14L-18 -14Z" />
+      <path fill="url(#tie-fill)" stroke-width="1.6" d="M-30 24L-10 34L28 22L12 14L-18 14Z" />
+      <path stroke-width="1.1" opacity="0.7" d="M-12 -5L-8 -14 M-22 -5L-16 -14 M-12 5L-8 14 M-22 5L-16 14 M-18 -24L18 -23 M-18 24L18 23" />
+      <rect x="-22" y="-5" width="20" height="10" rx="2" fill="url(#tie-fill)" stroke-width="1.4" />
+      <circle cx="8" cy="0" r="10.5" fill="url(#tie-fill)" stroke-width="1.6" />
+      <circle cx="11" cy="0" r="4.5" stroke="#9ce8ff" stroke-width="1.1" />
+      <rect x="-32" y="-2.2" width="44" height="4.4" rx="1.5" fill="#229de0" fill-opacity="0.4" stroke-width="1.2" />
+      <path stroke="#9ce8ff" stroke-width="1.2" d="M17 -5.5H26 M17 5.5H26" />
+    </g>
+
+    <!-- Истребитель 2 (клетка 2) -->
+    <g transform="translate(150,50) scale(0.92)">
+      <path fill="url(#tie-fill)" stroke-width="1.6" d="M-30 -24L-10 -34L28 -22L12 -14L-18 -14Z" />
+      <path fill="url(#tie-fill)" stroke-width="1.6" d="M-30 24L-10 34L28 22L12 14L-18 14Z" />
+      <path stroke-width="1.1" opacity="0.7" d="M-12 -5L-8 -14 M-22 -5L-16 -14 M-12 5L-8 14 M-22 5L-16 14 M-18 -24L18 -23 M-18 24L18 23" />
+      <rect x="-22" y="-5" width="20" height="10" rx="2" fill="url(#tie-fill)" stroke-width="1.4" />
+      <circle cx="8" cy="0" r="10.5" fill="url(#tie-fill)" stroke-width="1.6" />
+      <circle cx="11" cy="0" r="4.5" stroke="#9ce8ff" stroke-width="1.1" />
+      <rect x="-32" y="-2.2" width="44" height="4.4" rx="1.5" fill="#229de0" fill-opacity="0.4" stroke-width="1.2" />
+      <path stroke="#9ce8ff" stroke-width="1.2" d="M17 -5.5H26 M17 5.5H26" />
+    </g>
+
+    <!-- Истребитель 3 (клетка 3) -->
+    <g transform="translate(248,50) scale(0.92)">
+      <path fill="url(#tie-fill)" stroke-width="1.6" d="M-30 -24L-10 -34L28 -22L12 -14L-18 -14Z" />
+      <path fill="url(#tie-fill)" stroke-width="1.6" d="M-30 24L-10 34L28 22L12 14L-18 14Z" />
+      <path stroke-width="1.1" opacity="0.7" d="M-12 -5L-8 -14 M-22 -5L-16 -14 M-12 5L-8 14 M-22 5L-16 14 M-18 -24L18 -23 M-18 24L18 23" />
+      <rect x="-22" y="-5" width="20" height="10" rx="2" fill="url(#tie-fill)" stroke-width="1.4" />
+      <circle cx="8" cy="0" r="10.5" fill="url(#tie-fill)" stroke-width="1.6" />
+      <circle cx="11" cy="0" r="4.5" stroke="#9ce8ff" stroke-width="1.1" />
+      <rect x="-32" y="-2.2" width="44" height="4.4" rx="1.5" fill="#229de0" fill-opacity="0.4" stroke-width="1.2" />
+      <path stroke="#9ce8ff" stroke-width="1.2" d="M17 -5.5H26 M17 5.5H26" />
+    </g>
+  </g>
+</svg>
