@@ -703,6 +703,7 @@ body {
 .main__board-cell {
   border: 1px solid var(--primary-cyan-color);
   background-color: rgba(56, 198, 255, 0.1);
+  pointer-events: none;
 }
 
 .main__board-cell.enemy {

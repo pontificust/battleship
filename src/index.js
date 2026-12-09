@@ -10,18 +10,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const gameController = new GameController(Render, Player, Gameboard);
 
   document.addEventListener("click", (e) => {
+    const element = e.target;
     if (
-      !(e.target.classList.contains("main__board-cell") ||
-      e.target.closest("button"))
+      !(element.classList.contains("main__board-cell") ||
+      element.closest("button"))
     )
       return;
-    if (e.target.classList.contains("main__board-cell")) {
+    if (element.classList.contains("main__board-cell")) {
       gameController.click.attack(e, false);
       return;
     }
 
-    if (e.target.closest("button").getAttribute("data-id") === "auto") {
+    if (element.closest("button").getAttribute("data-id") === "auto") {
       gameController.click.attack(e, true);
+    }
+
+    if(element.closest("button").getAttribute("data-id") === "randomize") {
+      gameController.click.randomize();
     }
   });
 });

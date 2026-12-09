@@ -60,10 +60,6 @@ export class GameController {
         this.render.renderLog(e.detail, isEnemy, false);
       });
     });
-    // SHIPS.forEach(({ name, length }, idx) => {
-    //   this.computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
-    //   this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
-    // });
     this.realPlayerBoard.randomPlaceFleet();
     this.computerPlayerBoard.randomPlaceFleet();
     this.players = [this.realPlayer, this.computerPlayer];
@@ -73,10 +69,8 @@ export class GameController {
       this.boards.forEach((board) => {
         board.reset();
       });
-      SHIPS.forEach(({ name, length }, idx) => {
-        this.computerPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
-        this.realPlayerBoard.placeShip(length, [idx * 2, 0], [0, 1], name);
-      });
+      this.realPlayerBoard.randomPlaceFleet();
+      this.computerPlayerBoard.randomPlaceFleet();
       this.render.reset();
     };
 
@@ -101,7 +95,6 @@ export class GameController {
           this.isStart = true;
         }
 
-        
         if (isRandom) {
           this.currentPlayer.attack(null, isRandom);
           this.computerAttack();
@@ -113,14 +106,13 @@ export class GameController {
         ];
         this.currentPlayer.attack([x, y]);
         this.computerAttack();
-        // if (
-        //   this.currentPlayer.score === 1700 ||
-        //   this.computerPlayer.score === 1700
-        // ) {
-          
-        // }
+      },
+      randomize: () => {
+        this.boards.forEach(board => {
+          board.reset();
+          board.randomPlaceFleet();
+        });
       },
     };
-    
   }
 }

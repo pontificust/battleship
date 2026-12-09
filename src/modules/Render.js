@@ -151,8 +151,12 @@ export class Render {
 
   renderShip = ({ shipLength, firstPoint, dir, shipName }, isEnemy) => {
     if(isEnemy) return;
-    
     const boardShips = document.querySelector(".main__board-ships");
+
+    if(boardShips.children.length === 5) {
+      boardShips.textContent = "";
+    }
+    
     const [dx, dy] = dir;
     const [x, y] = firstPoint;
     const isVertical = Math.abs(dy) > 0;
