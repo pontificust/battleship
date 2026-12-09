@@ -129,9 +129,10 @@ export class GameController {
       setTimeout(() => {
         this.currentPlayer.attack();
         this.currentPlayer = this.realPlayer;
+        resetBtn.classList.remove("off");
+        if (this.isOver) return;
         computerBoardElement.classList.remove("off");
         autoBtn.classList.remove("off");
-        resetBtn.classList.remove("off");
 
         this.render.renderTurn(true);
         this.playSfx(this.sounds.laser);
