@@ -672,37 +672,12 @@ body {
   width: calc(var(--cell-size) * var(--y-length, var(--x-length)));
 }
 
-.main__board-ship:nth-child(1) {
-  --x-coord: 2;
-  --y-coord: 2;
-  --y-length: 3;
-}
-
-.main__board-ship:nth-child(2) {
-  --x-coord: 4;
-  --y-coord: 4;
-  --y-length: 3;
-}
-
-.main__board-ship:nth-child(3) {
-  --x-coord: 6;
-  --y-coord: 6;
-  --y-length: 2;
-}
-
-.main__board-ship:nth-child(4) {
-  --x-coord: 4;
-  --y-coord: 2;
-  --x-length: 4;
-}
-
-.main__board-ship:nth-child(5) {
-  --x-coord: 3;
-  --y-coord: 9;
-  --x-length: 5;
-}
-
-:is(.main__board-cells, .main__board-digits, .main__board-letters, .main__board-ships) {
+:is(
+  .main__board-cells,
+  .main__board-digits,
+  .main__board-letters,
+  .main__board-ships
+) {
   list-style: none;
 }
 
@@ -1098,3 +1073,76 @@ body {
 }
 
 /* footer styles end */
+
+@media (max-width: 1080px) {
+  .aside,
+  .footer__telemetry,
+  .footer__health,
+  .footer__panel-target,
+  .header__logo-wrapper,
+  .header__menu-wrapper,
+  .main__board-icon,
+  .main__board-name,
+  .footer__icon {
+    display: none;
+  }
+
+  body {
+    grid-template: auto 1fr auto / 1fr minmax(29rem, 45rem);
+    grid-template-areas:
+      "header header"
+      "main main"
+      "footer footer";
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .header,
+  .footer {
+    display: flex;
+    justify-content: center;
+  }
+
+  .footer__controls {
+    display: flex;
+  }
+
+  .footer__control {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .header {
+    padding: 0;
+  }
+  .footer__controls {
+    padding: 0;
+  }
+
+  .footer__control:nth-child(1) {
+    border-right: 1px solid var(--gradient-color);
+  }
+
+  .footer__control:nth-child(3) {
+    border-left: 1px solid var(--gradient-color);
+  }
+  .footer__controls::before,
+  .footer__controls::after,
+  .footer__control-btn::before,
+  .footer__control-btn::after {
+    content: none;
+  }
+
+  .main__board {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .main__score {
+    transform: rotate(180deg);
+    writing-mode: vertical-rl;
+  }
+}
