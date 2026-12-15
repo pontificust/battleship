@@ -4,7 +4,7 @@ A sci-fi Star Wars–themed **Battleship** web game built as part of [The Odin P
 
 🔗 **[Live Demo](https://pontificust.github.io/battleship/)**
 
-![Star Wars Battleship — Desktop Gameplay](![alt text](image.png))
+Star Wars Battleship — Desktop Gameplay![alt text](image.png)
 
 ---
 
@@ -37,10 +37,10 @@ A sci-fi Star Wars–themed **Battleship** web game built as part of [The Odin P
 ## Screenshots
 
 ### End-of-Game State
-![Victory / End Game Screen](![alt text](image-1.png))
+Victory / End Game Screen![alt text](image-1.png)
 
 ### Mobile Layout
-![Mobile Responsive View](![alt text](image-2.png))
+![alt text](image-2.png)
 
 ---
 
